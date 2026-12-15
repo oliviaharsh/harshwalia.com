@@ -14,43 +14,43 @@ window.RESEARCH_COMPANIES = [
         exchange: 'LSE',
         sector: 'Airlines · Travel & Leisure',
         logoUrl: 'https://upload.wikimedia.org/wikipedia/commons/1/1b/EasyJet_logo.svg',
-        about: 'UK-based low-cost airline flying about 104 million seats a year across Europe (FY25), plus the '
+        about: 'UK-based low-cost airline flying about 104 million seats a year across Europe, plus the '
              + 'easyJet holidays package business. Financial year ends 30 September. Subject to Apollo\'s 715p '
-             + 'cash offer, approved by shareholders on 11 November 2026.',
-        status: 'Update in progress. A dated update will follow easyJet\'s FY26 results (expected around '
-              + '1 December 2026). The figures below are from the 16 September 2026 note.',
+             + 'cash offer, approved by shareholders on 11 November 2026, with completion expected in Q1 2027.',
+        status: 'Interim page built from my finished three-statement model (15 December 2026). My full written '
+              + 'note will replace it. The 16 September 2026 note has been withdrawn.',
         notes: [
             {
-                id: 'easyjet-2026-09-16',
-                date: '2026-09-16',
-                dateLabel: '16 Sep 2026',
-                type: 'Initiation',
-                title: 'easyJet plc: Apollo\'s 715p Offer',
+                id: 'easyjet-2026-12-15',
+                date: '2026-12-15',
+                dateLabel: '15 Dec 2026',
+                type: 'Interim model update',
+                title: 'easyJet plc: the 715p offer is worth taking',
                 url: 'easyjet.html',
-                valuation: 'undervalued',
-                verdict: 'Offer looks light',
-                value: '752p',
-                valueLabel: 'Base case value',
-                price: '666p',
-                priceLabel: 'Share price, 15 Sep 2026',
+                valuation: 'overvalued',
+                verdict: 'Sell: take the 715p cash',
+                value: '498p',
+                valueLabel: 'Standalone DCF value',
+                price: '700p',
+                priceLabel: 'Share price, 14 Dec 2026',
                 reference: '715p',
                 referenceLabel: 'Apollo cash offer',
-                upside: '+12.9%',
-                method: 'Bottom-up DCF · EUROCONTROL capacity scenarios',
-                summary: 'Apollo\'s 715p cash offer looks light. Built bottom up from seats flown, load factor and '
-                       + 'revenue per seat, with capacity inherited from EUROCONTROL\'s published scenarios. Base '
-                       + 'case 752p. Verdict: do not accept.',
+                upside: '-30.3%',
+                method: 'Three-statement model · DCF (WACC 8.94%, growth 2%)',
+                summary: 'My three-statement model values easyJet at 498p a share (range 460p to 569p). Apollo\'s '
+                       + '715p cash offer is 43% above that, and the shares at 700p already hold 98% of it. '
+                       + 'Verdict: sell, or take the cash.',
                 thesis: [
-                    'Margin recovery unfinished: FY25 profit per seat of £6.39 vs management\'s own £7–£10 target, reached only in FY28 on our base case',
-                    '£602m net cash in a sector that rarely has any, so c.80p per share of the offer is paid with easyJet\'s own money',
-                    'easyJet holidays compounds off an existing customer base: higher margin, asset-light, already-acquired passengers',
-                    'Working capital is a structural tailwind: unearned revenue rose £209m in FY25, and the earlier model assumed zero'
+                    'The offer is 43% above my standalone value of 498p and above the top of my range (569p)',
+                    'At 700p only 15p (2.1%) is left for waiting until completion and carrying the deal risk',
+                    'Before the bid the shares were cheap: 394p on 28 May 2026, 21% below my value',
+                    'From 2023 to 2025 the price averaged 490p and sat inside my value range on 73% of trading days'
                 ],
                 risks: [
-                    'The unit wedge is only £3.99 a seat, so 50bp of annual cost drift takes profit per seat to £1.74 by FY31 with no recession required',
-                    'Fuel modelled as a cost per seat at a fixed growth rate, not off the forward curve and disclosed hedge book',
-                    'Terminal value is 63.9% of enterprise value',
-                    'Not yet three-statement: the balance sheet is not rolled forward and cash ties are not proven'
+                    'If the deal failed, 394p (pre-bid) and 498p (my value) are 29% to 44% below today\'s price',
+                    'EU ownership and effective control rules: Apollo will hold up to 49.9% of the new parent',
+                    'Approvals still open: foreign investment reviews, airline licences and the High Court sanction',
+                    'Rollover shares are unlisted with a three-year lock-up, valued by Barclays at 579p to 639p, below the cash'
                 ]
             }
         ]

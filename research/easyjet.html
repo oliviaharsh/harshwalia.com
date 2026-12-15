@@ -4,424 +4,281 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>easyJet plc | Equity Research | HW</title>
-    <meta name="description" content="Bottom-up valuation of easyJet plc against Apollo's 715p
-cash offer. Base case 752p. Capacity inherited from EUROCONTROL scenarios; beta re-estimated
-by OLS on a pre-offer window.">
-    <script src="https://cdn.tailwindcss.com?plugins=typography"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+    <meta name="description" content="easyJet plc: my 3-statement model values the shares at 498p against Apollo's 715p cash offer. Interim model update, 15 December 2026.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
 <style>
-        * { font-family: 'Inter', sans-serif; }
-        .brand-font { font-family: 'Space Grotesk', sans-serif; }
-        .serif { font-family: 'Playfair Display', serif; }
-
-        /* ── Page chrome ── */
-        .gradient-text {
-            background: linear-gradient(135deg, #2563EB 0%, #3B82F6 50%, #06B6D4 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-        .glass-panel {
-            background: rgba(255,255,255,0.95);
-            border: 1px solid rgba(59,130,246,0.15);
-            box-shadow: 0 4px 20px rgba(59,130,246,0.06);
-        }
-
-        /* ── Research report specific ── */
-        .report-header {
-            background: linear-gradient(160deg, #f0f6ff 0%, #ffffff 60%);
-            border-bottom: 1px solid rgba(59,130,246,0.12);
-        }
-        .badge-overvalued { background:#fee2e2; color:#991b1b; border:1px solid #fca5a5; }
-        .badge-undervalued { background:#d1fae5; color:#065f46; border:1px solid #6ee7b7; }
-        .badge-fairvalue { background:#fef3c7; color:#92400e; border:1px solid #fcd34d; }
-
-        /* ── Section dividers like a research note ── */
-        .section-label {
-            font-size: 10px;
-            letter-spacing: .12em;
-            text-transform: uppercase;
-            font-weight: 600;
-            color: #2563EB;
-            border-bottom: 2px solid #2563EB;
-            padding-bottom: 6px;
-            margin-bottom: 20px;
-            display: inline-block;
-        }
-
-        /* ── Metric cards ── */
-        .metric-card {
-            background: #f8faff;
-            border: 1px solid rgba(59,130,246,0.12);
-            border-radius: 12px;
-            padding: 20px;
-            text-align: center;
-        }
-        .metric-val { font-family: 'Space Grotesk', sans-serif; font-size: 1.75rem; font-weight: 700; }
-        .metric-lbl { font-size: 11px; color: #6b7280; margin-top: 4px; text-transform: uppercase; letter-spacing: .06em; }
-
-        /* ── Scenario bar ── */
-        .scenario-bar {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            padding: 12px 16px;
-            border-radius: 10px;
-            margin-bottom: 8px;
-        }
-        .scenario-bar.bull { background: #f0fdf4; border: 1px solid #bbf7d0; }
-        .scenario-bar.base { background: #eff6ff; border: 1px solid #bfdbfe; }
-        .scenario-bar.bear { background: #fff7ed; border: 1px solid #fed7aa; }
-
-        /* ── Sensitivity table ── */
-        .sens-table { border-collapse: collapse; width: 100%; font-size: 13px; }
-        .sens-table th, .sens-table td { padding: 8px 12px; text-align: center; border: 1px solid rgba(59,130,246,0.12); }
-        .sens-table th { background: rgba(37,99,235,0.06); font-weight: 600; color: #1e3a8a; }
-        .sens-table td.highlight { background: rgba(37,99,235,0.08); font-weight: 600; color: #1d4ed8; }
-        .sens-table td.above { background: #dcfce7; color: #166534; }
-        .sens-table td.below { background: #fee2e2; color: #991b1b; }
-
-        /* ── Pull quotes ── */
-        .pull-quote {
-            border-left: 3px solid #2563EB;
-            padding: 12px 20px;
-            background: #f0f6ff;
-            border-radius: 0 10px 10px 0;
-            font-style: italic;
-            color: #1e40af;
-            margin: 24px 0;
-            font-size: 15px;
-            line-height: 1.7;
-        }
-
-        /* ── Comps table ── */
-        .comps-table { border-collapse: collapse; width: 100%; font-size: 13px; }
-        .comps-table th { background: rgba(37,99,235,0.05); font-weight: 600; color: #1e3a8a; padding: 10px 14px; text-align: right; border-bottom: 2px solid rgba(59,130,246,0.15); }
-        .comps-table th:first-child { text-align: left; }
-        .comps-table td { padding: 9px 14px; text-align: right; border-bottom: 1px solid rgba(59,130,246,0.08); color: #374151; }
-        .comps-table td:first-child { text-align: left; font-weight: 500; color: #111827; }
-        .comps-table tr.airbnb-row td { background: rgba(37,99,235,0.05); font-weight: 600; color: #1d4ed8; }
-        .comps-table tr:hover td { background: rgba(59,130,246,0.03); }
-
-        /* ── Chart container ── */
-        .chart-box { position: relative; height: 260px; }
-
-        /* ── Disclosure footer ── */
-        .disclosure { font-size: 11px; color: #9ca3af; line-height: 1.7; padding-top: 16px; border-top: 1px solid rgba(59,130,246,0.1); }
-
-        /* ── Print / download feel ── */
-        @media print {
-            nav, .no-print { display: none !important; }
-            body { background: white; }
-        }
-    </style>
-    <style>
-        /* easyJet note: charts are pre-rendered PNGs from the model, not Chart.js */
-        .fig { margin: 28px 0; }
-        .fig img {
-            width: 100%; height: auto; display: block;
-            border: 1px solid rgba(59,130,246,0.14); border-radius: 12px; background: #fff;
-        }
-        .fig figcaption {
-            font-size: 12px; color: #6b7280; margin-top: 10px; line-height: 1.6;
-            font-style: italic;
-        }
-        .thesis-for  { border-left: 3px solid #10b981; background: #f0fdf4; }
-        .thesis-risk { border-left: 3px solid #f97316; background: #fff7ed; }
-        .thesis-item { padding: 12px 18px; border-radius: 0 10px 10px 0; margin-bottom: 10px;
-                       font-size: 14px; line-height: 1.65; color: #374151; }
-        .thesis-item strong { color: #111827; }
-        .src-note { font-size: 12.5px; line-height: 1.75; color: #6b7280; }
-        .src-note strong { color: #374151; }
-        .verify-warn { background: #fffbeb; border: 1px solid #fde68a; border-radius: 10px;
-                       padding: 14px 18px; font-size: 12.5px; line-height: 1.75; color: #78350f; }
-            /* ── Wide-table affordance ──
-           Two comps tables are wider than a phone. They scroll, but a column cut off
-           mid-header reads as broken. A scroll shadow on the container was tried first and
-           is invisible here, because the table cells paint over it. So the hint is explicit,
-           and inserted by script only where a table genuinely overflows. */
-        .overflow-x-auto { -webkit-overflow-scrolling: touch; }
-        .swipe-hint {
-            display: flex; align-items: center; gap: 6px;
-            font-size: 11px; color: #2563EB; margin: 0 0 6px;
-            letter-spacing: .04em; text-transform: uppercase; font-weight: 600;
-        }
-        .swipe-hint::after { content: '→'; animation: nudge 1.4s ease-in-out infinite; }
-        @keyframes nudge { 0%,100% { transform: translateX(0); } 50% { transform: translateX(4px); } }
+    * { font-family: 'Inter', sans-serif; }
+    .brand-font { font-family: 'Space Grotesk', sans-serif; }
+    .serif { font-family: 'Playfair Display', serif; }
+    .gradient-text {
+        background: linear-gradient(135deg, #2563EB 0%, #3B82F6 50%, #06B6D4 100%);
+        -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .report-header { background: linear-gradient(160deg, #f0f6ff 0%, #ffffff 60%); border-bottom: 1px solid rgba(59,130,246,0.12); }
+    .badge-sell { background:#fee2e2; color:#991b1b; border:1px solid #fca5a5; }
+    .section-label {
+        font-size: 11px; letter-spacing: .12em; text-transform: uppercase; font-weight: 600;
+        color: #2563EB; border-bottom: 2px solid #2563EB; padding-bottom: 6px; margin-bottom: 18px; display: inline-block;
+    }
+    .metric-card { background: #f8faff; border: 1px solid rgba(59,130,246,0.12); border-radius: 12px; padding: 18px 14px; text-align: center; }
+    .metric-val { font-family: 'Space Grotesk', sans-serif; font-size: 1.65rem; font-weight: 700; line-height: 1.15; }
+    .metric-lbl { font-size: 11px; color: #6b7280; margin-top: 6px; text-transform: uppercase; letter-spacing: .06em; }
+    .card { background: #fff; border: 1px solid rgba(59,130,246,0.14); border-radius: 14px; padding: 22px 22px 16px; }
+    .chart-title { font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 17px; color: #111827; }
+    .chart-sub { font-size: 13px; color: #6b7280; margin-top: 2px; }
+    .chart-note { font-size: 12px; color: #6b7280; margin-top: 10px; line-height: 1.6; }
+    .chart { width: 100%; position: relative; margin-top: 14px; }
+    .chart svg { display: block; width: 100%; overflow: visible; }
+    .legend { display: flex; flex-wrap: wrap; gap: 16px; font-size: 12.5px; color: #374151; margin-top: 10px; }
+    .legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+    .legend i.line { height: 3px; border-radius: 2px; vertical-align: 3px; width: 16px; }
+    .prose-body p { font-size: 15.5px; line-height: 1.8; color: #374151; margin-bottom: 14px; }
+    .prose-body strong { color: #111827; }
+    .point { border-left: 3px solid #2563EB; background: #f5f9ff; padding: 12px 18px; border-radius: 0 10px 10px 0;
+             margin-bottom: 10px; font-size: 14.5px; line-height: 1.7; color: #374151; }
+    .point strong { color: #111827; }
+    .risk { border-left-color: #f47230; background: #fff7f1; }
+    .interim { background: #fffbeb; border: 1px solid #fde68a; border-radius: 10px; padding: 14px 18px; font-size: 13.5px; line-height: 1.7; color: #78350f; }
+    table.grid { border-collapse: collapse; width: 100%; font-size: 13.5px; }
+    table.grid th, table.grid td { padding: 9px 12px; border: 1px solid #e5edf9; text-align: center; }
+    table.grid th { background: #f3f7fe; color: #1e3a8a; font-weight: 600; }
+    table.grid td.left, table.grid th.left { text-align: left; }
+    table.grid td.base { outline: 2px solid #1d4ed8; outline-offset: -2px; font-weight: 700; }
+    .tt { position: absolute; pointer-events: none; background: #111827; color: #fff; font-size: 12.5px; line-height: 1.5;
+          padding: 8px 11px; border-radius: 8px; box-shadow: 0 6px 18px rgba(0,0,0,.18); white-space: nowrap; opacity: 0;
+          transition: opacity .12s; z-index: 20; }
+    .tt b { font-weight: 600; }
+    .src-note { font-size: 12.5px; line-height: 1.75; color: #6b7280; }
+    .src-note strong { color: #374151; }
+    .overflow-x-auto { -webkit-overflow-scrolling: touch; }
 </style>
 </head>
-
 <body class="bg-gray-50 text-gray-800">
 
 <nav class="w-full border-b border-blue-100 bg-white sticky top-0 z-50">
     <div class="max-w-5xl mx-auto px-6 py-4 flex justify-between items-center">
         <a href="../index.html" class="text-2xl font-bold brand-font gradient-text">HW</a>
-        <div class="flex items-center gap-6 text-sm">
-            <a href="company.html?id=easyjet"
-               class="text-blue-600 hover:text-blue-700 transition flex items-center gap-1.5 font-medium">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
-                </svg>
-                All easyJet notes
-            </a>
-        </div>
+        <a href="company.html?id=easyjet" class="text-blue-600 hover:text-blue-700 text-sm font-medium flex items-center gap-1.5">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+            easyJet company page
+        </a>
     </div>
 </nav>
 
 <header class="report-header">
-    <div class="max-w-5xl mx-auto px-6 py-14">
+    <div class="max-w-5xl mx-auto px-6 py-12">
         <div class="flex flex-wrap items-center gap-3 mb-6 text-sm">
-            <span class="badge-undervalued px-3 py-1 rounded-full text-xs font-bold">&#9650; Offer looks light</span>
+            <span class="badge-sell px-3 py-1 rounded-full text-xs font-bold">&#9660; Sell: take the 715p cash</span>
             <span class="px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-xs font-medium">Airlines &middot; Travel &amp; Leisure</span>
-            <span class="px-3 py-1 bg-amber-100 text-amber-800 rounded-full text-xs font-medium">Special Situation</span>
-            <span class="text-gray-400">LSE: EZJ</span>
-            <span class="text-gray-300 hidden sm:inline">&middot;</span>
-            <span class="text-gray-400">Initiation &middot; 16 September 2026</span>
+            <span class="px-3 py-1 bg-amber-100 text-amber-800 rounded-full text-xs font-medium">Interim model update</span>
+            <span class="text-gray-400">LSE: EZJ &middot; 15 December 2026</span>
         </div>
-
-        <h1 class="text-4xl md:text-5xl font-bold leading-tight text-gray-900 mb-3 brand-font">
-            easyJet plc: Apollo's 715p Offer
-        </h1>
-        <p class="text-xl text-blue-600 font-medium mb-6 serif">
-            &ldquo;Priced for the deal risk, not for the business.&rdquo;
-        </p>
+        <h1 class="text-4xl md:text-5xl font-bold leading-tight text-gray-900 mb-3 brand-font">easyJet plc: the 715p offer is worth taking</h1>
+        <p class="text-xl text-blue-600 font-medium mb-6 serif">&ldquo;My model says 498p. Apollo pays 715p in cash.&rdquo;</p>
         <p class="text-gray-600 text-base leading-relaxed max-w-3xl">
-            easyJet has agreed a 715p cash offer from Apollo, valuing the equity at about
-            &pound;5.7bn. We build the airline from the bottom up, from seats flown, load factor, passengers and revenue per seat, with capacity growth inherited from EUROCONTROL's
-            published traffic scenarios rather than assumed. On that basis our base case is
-            <strong>752p</strong>, roughly 5% above the offer. The offer is light, but not
-            egregiously so. The wider point is that the market at 666p is pricing a real chance
-            this deal does not complete.
+            I rebuilt easyJet as a full three-statement model (income statement, balance sheet and cash flow, FY18 to FY26
+            from the reports, then my forecast to FY31) and valued it with a DCF. The standalone value is
+            <strong>498p a share</strong>, in a range of 460p to 569p. Apollo's cash offer of <strong>715p</strong> is 43% above
+            that. The shares closed at 700p on 14 December, so the market already holds 98% of the offer.
+            My view for holders: <strong>sell, or take the 715p cash</strong>.
         </p>
 
-        <div class="mt-10 grid grid-cols-2 md:grid-cols-5 gap-4">
-            <div class="metric-card col-span-2 md:col-span-1"><div class="metric-val text-blue-600">752p</div>
-                <div class="metric-lbl">Base DCF value</div></div>
-            <div class="metric-card"><div class="metric-val text-gray-700">715p</div>
-                <div class="metric-lbl">Apollo cash offer</div></div>
-            <div class="metric-card"><div class="metric-val text-gray-700">666p</div>
-                <div class="metric-lbl">Market, 15 Sep</div></div>
-            <div class="metric-card"><div class="metric-val text-emerald-600">+5.2%</div>
-                <div class="metric-lbl">DCF vs offer</div></div>
-            <div class="metric-card"><div class="metric-val text-gray-700">12.61%</div>
-                <div class="metric-lbl">Cost of equity</div></div>
+        <div class="mt-9 grid grid-cols-2 md:grid-cols-5 gap-4">
+            <div class="metric-card col-span-2 md:col-span-1"><div class="metric-val text-blue-600">498p</div><div class="metric-lbl">My value per share</div></div>
+            <div class="metric-card"><div class="metric-val text-gray-700">460&ndash;569p</div><div class="metric-lbl">Value range</div></div>
+            <div class="metric-card"><div class="metric-val text-gray-700">700p</div><div class="metric-lbl">Price, 14 Dec 2026</div></div>
+            <div class="metric-card"><div class="metric-val text-gray-700">715p</div><div class="metric-lbl">Apollo cash offer</div></div>
+            <div class="metric-card"><div class="metric-val text-red-600">&minus;30%</div><div class="metric-lbl">My value vs the offer</div></div>
         </div>
 
-        <p class="mt-8 text-sm font-semibold text-gray-900">
-            Recommendation: <span class="text-blue-700">DO NOT ACCEPT AT 715p</span>
-        </p>
+        <div class="interim mt-8 max-w-3xl">
+            <strong>Interim page.</strong> This is a short summary built straight from my finished model, so readers have
+            current numbers. My full written note will replace it. The 16 September 2026 note (752p) has been withdrawn:
+            it came from an earlier, simpler model that did not roll the balance sheet forward.
+        </div>
     </div>
 </header>
 
-<main class="max-w-5xl mx-auto px-6 py-14 space-y-16">
+<main class="max-w-5xl mx-auto px-6 py-12 space-y-14">
 
+    <!-- 1. The call -->
     <section>
-        <span class="section-label">01 &middot; Executive Summary</span>
-        <div class="prose max-w-none text-gray-700 leading-relaxed text-[15px] space-y-4">
-            <p>easyJet is a structurally better business than it was five years ago, and the offer
-            arrives at the point where that improvement was about to show up in cash. FY25 delivered
-            &pound;10.1bn of revenue, &pound;703m of headline EBIT and a &pound;602m net cash
-            position, with a fleet order running to FY34 already financed. Management's stated
-            medium-term ambition is &pound;7&ndash;&pound;10 of group profit before tax per seat;
-            FY25 came in at &pound;6.39. The gap between those two numbers is the prize, and Apollo
-            is buying it.</p>
-
-            <p>Our base case values easyJet at 752p per share against the 715p offer, light by 5.2%. But we would not lead with that number in isolation, because it is not robust
-            to the operating case. Across three scenarios the range is 249p to 1,407p. That spread
-            is not a modelling failure; it is what six years of operating leverage does to an airline
-            earning about &pound;4 of profit on an &pound;85 seat. A 50 basis point wedge between
-            revenue per seat and cost per seat, compounded, is the whole valuation.</p>
-
-            <p>What disciplines the range is management's own target. In our bear case, profit per
-            seat falls to &pound;1.74 by FY31, below anything easyJet has achieved outside
-            the pandemic. In the bull case it reaches &pound;12.77, above the top of management's
-            range. Only the base case finishes inside &pound;7&ndash;&pound;10, and it does so from
-            FY28, having been below the range in FY26 and FY27. That is the case we anchor to, and
-            it is deliberately unheroic.</p>
-        </div>
-        <div class="pull-quote mt-6">
-            715p is inside the range of reasonable value but sits at its lower end, and shareholders
-            are being asked to sell the recovery just before it converts to cash. With only 15.37%
-            irrevocably committed and two separate 75% thresholds to clear, there is room for a bump, and the scheme timetable has already slipped six weeks.
-        </div>
+        <span class="section-label">1 &middot; The call</span>
+        <div class="point"><strong>The offer is well above what the business is worth on its own.</strong> 715p is 43% above my
+            value of 498p, above the top of my range (569p) and above my best terminal case (560p).</div>
+        <div class="point"><strong>Little is left to gain by waiting.</strong> At 700p the remaining 15p (2.1%) is the reward for
+            waiting until completion, expected in Q1 2027, and for carrying the risk that the deal fails.</div>
+        <div class="point"><strong>The downside if it fails is large.</strong> Without the offer, the two reference points are
+            394p (the last price before bid news) and 498p (my value): 29% to 44% below today's price.</div>
+        <div class="point"><strong>If you hold to completion, choose the cash.</strong> The alternative is unlisted rollover
+            shares with a three-year lock-up. Barclays' estimate in the scheme document puts each one at 579p to 639p,
+            below the 715p cash.</div>
     </section>
 
+    <!-- 2. Price vs value -->
     <section>
-        <span class="section-label">02 &middot; Business Overview</span>
-        <p class="text-gray-700 text-[15px] leading-relaxed mb-8">easyJet runs a short-haul
-        point-to-point network from primary European airports, with a second, faster-growing business
-        in package holidays. The two are modelled separately because they behave differently.</p>
-
-        <div class="grid md:grid-cols-3 gap-6 mb-10">
-            <div class="glass-panel rounded-xl p-6">
-                <div class="text-sm font-bold text-gray-900 mb-2">The airline</div>
-                <p class="text-[13.5px] text-gray-600 leading-relaxed">&pound;9.1bn of FY25 revenue
-                from 104.0m seats flown at an 89.8% load factor. Revenue per seat of &pound;83.33
-                against a cost per seat of &pound;79.34, giving a &pound;3.99 margin on each seat
-                sold. That thin spread is why this business is a leveraged bet on unit economics.</p>
+        <span class="section-label">2 &middot; The price keeps coming back to value</span>
+        <div class="prose-body">
+            <p>Airline shares swing hard with fuel, strikes and the news, but over the last three years the easyJet price kept
+            returning to the value my model gives. The yearly average price was <strong>461p in 2023, 510p in 2024 and 499p in
+            2025</strong>. Across those three years the price sat inside my 460p to 569p range on 73% of trading days and
+            crossed the 498p line 53 times.</p>
+        </div>
+        <div class="card">
+            <div class="chart-title">easyJet share price against my standalone value</div>
+            <div class="chart-sub">Daily close, pence per share, 1 Nov 2021 to 14 Dec 2026. Hover for any day.</div>
+            <div class="chart" id="c-price"></div>
+            <div class="legend">
+                <span><i class="line" style="background:#7a7a7a"></i>Share price</span>
+                <span><i class="line" style="background:#257de0"></i>My value 498p</span>
+                <span><i style="background:rgba(37,125,224,.16)"></i>My range 460p to 569p</span>
+                <span><i class="line" style="background:#1f2937"></i>Yearly average price</span>
+                <span><i class="line" style="background:#f47230"></i>Apollo offer 715p</span>
             </div>
-            <div class="glass-panel rounded-xl p-6">
-                <div class="text-sm font-bold text-gray-900 mb-2">easyJet holidays</div>
-                <p class="text-[13.5px] text-gray-600 leading-relaxed">The growth engine and the
-                strategic argument for the price. Materially higher margin than flying, asset-light,
-                and it monetises passengers the airline already has. Modelled separately on customers
-                and revenue per customer.</p>
-            </div>
-            <div class="glass-panel rounded-xl p-6">
-                <div class="text-sm font-bold text-gray-900 mb-2">The balance sheet</div>
-                <p class="text-[13.5px] text-gray-600 leading-relaxed">&pound;602m of net cash at
-                FY25, reconciled off the reported balance sheet to the &pound;1m. One of very few
-                European carriers to enter a downturn with no net debt, which is precisely what makes it attractive to a leveraged buyer.</p>
-            </div>
-        </div>
-
-        <div class="overflow-x-auto"><table class="comps-table"><thead><tr><th></th><th>FY22</th><th>FY23</th><th>FY24</th><th>FY25</th></tr></thead><tbody><tr><td>Seats flown (m)</td><td>81.5</td><td>92.6</td><td>100.4</td><td>104.0</td></tr><tr><td>Passengers (m)</td><td>69.7</td><td>82.8</td><td>89.7</td><td>93.4</td></tr><tr><td>Load factor</td><td>85.5%</td><td>89.4%</td><td>89.3%</td><td>89.8%</td></tr><tr><td>Group revenue (&pound;m)</td><td>5,769</td><td>8,171</td><td>9,309</td><td>10,106</td></tr><tr><td>Headline EBIT (&pound;m)</td><td>3</td><td>476</td><td>597</td><td>703</td></tr><tr><td>Headline PBT (&pound;m)</td><td>-178</td><td>455</td><td>610</td><td>665</td></tr><tr><td>Fuel cost (&pound;m)</td><td>1,279</td><td>2,033</td><td>2,223</td><td>2,253</td></tr></tbody></table></div>
-        <p class="text-[11px] text-gray-400 mt-3">Source: easyJet Annual Report and Accounts 2023
-        (p.142, p.34) and 2025 (p.144, p.39). Headline basis, excluding non-headline items per
-        note 5.</p>
-        <figure class="fig"><img src="../assets/easyjet/01-revenue-ebit.png" alt="Figure 1"><figcaption>Figure 1. Revenue recovered to &pound;10.1bn by FY25; margin is the unfinished part of the story.</figcaption></figure>
-    </section>
-
-    <section>
-        <span class="section-label">03 &middot; How We Build the Forecast</span>
-        <p class="text-gray-700 text-[15px] leading-relaxed">We do not forecast revenue. We forecast
-        the units that produce it, and let revenue fall out. The chain is: seat capacity growth
-        &rarr; seats flown &rarr; load factor &rarr; passengers &rarr; revenue per seat. The
-        scenarios are not invented; capacity growth is inherited from EUROCONTROL's published
-        European traffic forecast, whose own low, base and high cases become our bear, base and
-        bull.</p>
-        <figure class="fig"><img src="../assets/easyjet/02-driver-chain.png" alt="Figure 2"><figcaption>Figure 2. Seats flown, load factor and passengers. Load factor is held at the FY25 actual rather than assumed to improve.</figcaption></figure>
-        <p class="text-gray-700 text-[15px] leading-relaxed mb-4">Two modelling choices are worth
-        flagging because they materially affect the answer, and because both cut against us.</p>
-        <div class="thesis-item thesis-risk"><strong>Load factor is held flat at 89.8%.</strong>
-        It has risen for three consecutive years. Assuming it keeps rising would be the easy way to
-        manufacture value; we do not.</div>
-        <div class="thesis-item thesis-risk"><strong>Revenue per seat, not RASK.</strong> RASK fell
-        in FY25, which looks like weakening pricing. It is not. Average sector length rose about 6%,
-        so the denominator grew. Revenue per seat actually rose 2.4%. Since capacity here is driven
-        by seats rather than kilometres, using RASK would have understated revenue in every forecast
-        year.</div>
-        <figure class="fig"><img src="../assets/easyjet/03-unit-wedge.png" alt="Figure 3"><figcaption>Figure 3. The gap between revenue per seat and cost per seat is the entire profit engine.</figcaption></figure>
-    </section>
-
-    <section>
-        <span class="section-label">04 &middot; Investment Thesis</span>
-        <div class="text-xs font-bold tracking-wider text-emerald-700 uppercase mb-3">
-            The case for value above 715p</div>
-        <div class="thesis-item thesis-for">&#9650;&nbsp; <strong>The margin recovery is not finished.</strong> FY25 profit per seat of &pound;6.39 is still below management's own &pound;7&ndash;&pound;10 medium-term target. Our base case only reaches the bottom of that range in FY28. Apollo is acquiring the part of the recovery that has not yet been delivered.</div><div class="thesis-item thesis-for">&#9650;&nbsp; <strong>Net cash of &pound;602m, in a sector that rarely has any.</strong> It funds the fleet order without dilution, and in a buyer's hands it is immediate debt capacity. Roughly 80p per share of the offer is being paid with easyJet's own money.</div><div class="thesis-item thesis-for">&#9650;&nbsp; <strong>Holidays compounds off an existing customer base.</strong> Higher margin, asset-light, and sold to passengers already acquired. It is the clearest route to the top of the per-seat target range.</div><div class="thesis-item thesis-for">&#9650;&nbsp; <strong>Working capital is a structural tailwind.</strong> easyJet is paid before it flies. Unearned revenue rose &pound;209m in FY25. Every year of capacity growth releases cash before the cost is incurred. The earlier model assumed zero and understated free cash flow throughout.</div>
-        <div class="text-xs font-bold tracking-wider text-orange-700 uppercase mb-3 mt-8">
-            What would make us wrong</div>
-        <div class="thesis-item thesis-risk">&#9660;&nbsp; <strong>The unit wedge is only &pound;3.99 a seat.</strong> Costs growing 50bp a year faster than revenue is enough to take profit per seat from &pound;6.39 to &pound;1.74 by FY31 and free cash flow negative. That is our bear case and it requires nothing dramatic: no recession, no shock. Just persistent cost inflation and no pricing.</div><div class="thesis-item thesis-risk">&#9660;&nbsp; <strong>Fuel is the largest simplification in the model.</strong> We forecast it as a cost per seat growing at a fixed rate, not off the forward curve and the disclosed hedge book. For an airline this is a real weakness and we state it plainly.</div><div class="thesis-item thesis-risk">&#9660;&nbsp; <strong>Terminal value is about two thirds of enterprise value.</strong> Standard for a six-year forecast on a growing asset base, but it means the answer depends heavily on a perpetuity assumption.</div><div class="thesis-item thesis-risk">&#9660;&nbsp; <strong>No three-statement linkage.</strong> The model forecasts the income statement and free cash flow. It does not roll the balance sheet forward and prove cash ties. That is the next build.</div>
-        <figure class="fig"><img src="../assets/easyjet/04-pbt-per-seat.png" alt="Figure 4"><figcaption>Figure 4. The discipline on the scenario range: only the base case finishes inside management's own target.</figcaption></figure>
-    </section>
-
-    <section>
-        <span class="section-label">05 &middot; Valuation</span>
-        <p class="text-gray-700 text-[15px] leading-relaxed mb-6">We discount unlevered free cash
-        flow over six explicit years to FY31 and a terminal value thereafter. Because easyJet holds
-        net cash, there is no debt to weight and the discount rate is simply the cost of equity.</p>
-        <div class="overflow-x-auto"><table class="comps-table"><thead><tr><th>Input</th><th>Value</th><th>Where it comes from</th></tr></thead><tbody><tr><td>Risk-free rate</td><td>5.30%</td><td>UK 10-yr gilt, 16 Sep 2026, a 19-year high</td></tr><tr><td>Equity risk premium</td><td>5.01%</td><td>Damodaran, Jan 2026: 4.23% mature + 0.78% UK</td></tr><tr><td>Beta (headline)</td><td>1.46</td><td>OLS, weekly returns to 2 Aug 2026, vs FTSE 100</td></tr><tr><td>Beta (low / high)</td><td>1.31 / 1.59</td><td>Blume-adjusted / vs FTSE All-Share</td></tr><tr><td>Cost of equity</td><td>12.61%</td><td>CAPM</td></tr><tr><td>Debt weighting (D/V)</td><td>0%</td><td>Net cash of &pound;602m, so no net debt to weight</td></tr><tr><td>Terminal growth</td><td>2.0%</td><td>Bank of England inflation target</td></tr><tr><td>Shares outstanding</td><td>758.6m</td><td>Per the Rule 2.7 Announcement</td></tr></tbody></table></div>
-
-        <div class="pull-quote mt-8">The beta deserves a note, because it is where most graduate
-        models are weakest. We did not take it from a data provider. The observed five-year beta on
-        the screen is contaminated: after 6 August the shares trade on deal probability, not on the
-        market.</div>
-
-        <p class="text-gray-700 text-[15px] leading-relaxed">We re-estimated it by OLS on weekly
-        returns from August 2021 to the week ending 2 August 2026, the last complete week before the offer, against both the FTSE 100 and the FTSE All-Share. The FTSE 100
-        estimate is 1.46 (R&sup2; 0.180, standard error 0.194, t 7.54). A peer median of 1.37
-        (Wizz 1.83, IAG 1.60, Ryanair 1.14, Lufthansa 0.99) corroborates it by an independent route.
-        Two-year windows were tested and discarded: R&sup2; of 0.08&ndash;0.10 and a confidence
-        interval spanning 0.30 to 1.45 make them unusable.</p>
-
-        <p class="text-gray-700 text-[15px] leading-relaxed mt-4">For the record, the number this replaces was 1.71, taken off a screen over a deal-contaminated window. It was not
-        absurd; it sits inside the 95% confidence interval at the top end. But it was unsourced, and
-        <strong>an unsourced discount rate is where a valuation quietly stops being evidence.</strong></p>
-
-        <figure class="fig"><img src="../assets/easyjet/06-fcf-build.png" alt="Figure 5"><figcaption>Figure 5. Free cash flow build. Capex and D&amp;A are forecast per seat because they track the fleet.</figcaption></figure>
-
-        <div class="text-xs font-bold tracking-wider text-blue-700 uppercase mb-3 mt-10">
-            The bridge, base case</div>
-        <div class="overflow-x-auto"><table class="comps-table"><thead><tr><th>Component</th><th>&pound;m</th></tr></thead><tbody><tr><td>PV of explicit free cash flow, FY26&ndash;FY31</td><td>1,843</td></tr><tr><td>PV of terminal value</td><td>3,261</td></tr><tr><td>Enterprise value</td><td>5,104</td></tr><tr><td>Terminal value as % of EV</td><td>63.9%</td></tr><tr><td>Plus: net cash</td><td>602</td></tr><tr><td>Equity value</td><td>5,706</td></tr><tr><td><strong>Value per share</strong></td><td><strong>752p</strong></td></tr></tbody></table></div>
-
-        <div class="text-xs font-bold tracking-wider text-blue-700 uppercase mb-3 mt-10">
-            The full grid, nine outcomes</div>
-        
-<div class="overflow-x-auto"><table class="sens-table">
-<thead><tr><th></th><th>Beta 1.31</th><th>Beta 1.46</th><th>Beta 1.59</th>
-<th>vs 715p offer</th></tr></thead>
-<tbody>
-<tr><th>Bear case</th><td class="below">273</td><td class="below">259</td>
-<td class="below">249</td><td class="below">&minus;63.8%</td></tr>
-<tr><th>Base case</th><td class="above">809</td><td class="highlight">752</td>
-<td>709</td><td class="above">+5.2%</td></tr>
-<tr><th>Bull case</th><td class="above">1,407</td><td class="above">1,301</td>
-<td class="above">1,221</td><td class="above">+81.9%</td></tr>
-</tbody></table></div>
-
-        <p class="text-gray-700 text-[15px] leading-relaxed mt-4">Read across, not down. The discount
-        rate moves the answer by about &pound;60 a share; the operating case moves it by more than
-        &pound;1,000. <strong>Anyone arguing about beta in this situation is arguing about the wrong
-        variable.</strong></p>
-        <figure class="fig"><img src="../assets/easyjet/05-valuation-grid.png" alt="Figure 6"><figcaption>Figure 6. Three operating scenarios by three beta estimates, against the 715p offer.</figcaption></figure>
-    </section>
-
-    <section>
-        <span class="section-label">06 &middot; The Offer, the Vote, and the Case for a Bump</span>
-        <p class="text-gray-700 text-[15px] leading-relaxed mb-6">This is a scheme of arrangement
-        under Part 26 of the Companies Act 2006, not a contractual offer, which matters, because the approval mechanics are demanding.</p>
-        <div class="overflow-x-auto"><table class="comps-table"><thead><tr><th>Term</th><th>Detail</th></tr></thead><tbody><tr><td>Offer</td><td>715p in cash per share; equity value c.&pound;5.7bn</td></tr><tr><td>Offeror</td><td>Eagle Bidco Ltd, indirectly owned by the Apollo Funds</td></tr><tr><td>Structure</td><td>Scheme of arrangement, Part 26 Companies Act 2006</td></tr><tr><td>Approvals</td><td>Court Meeting: majority in number, 75%+ in value. General Meeting: 75% of votes cast</td></tr><tr><td>Irrevocables</td><td>c.15.37%, being the Haji-Ioannou concert party 116,061,871 shares plus directors 427,767</td></tr><tr><td>Share alternative</td><td>Unlisted Topco rollover shares 1:1, capped at 49.9% of Topco</td></tr><tr><td>Completion</td><td>Targeted by the end of Q1 2027</td></tr></tbody></table></div>
-        <p class="text-[11px] text-gray-400 mt-3 mb-8">Source: Rule 2.7 Announcement,
-        6 August 2026, read at source on easyJet's investor site.</p>
-        <div class="thesis-item thesis-risk">&#9660;&nbsp; <strong>15.37% is a thin lock-up.</strong> Two separate 75% thresholds must be cleared and the overwhelming majority of the register is uncommitted. A determined institutional block does not need to be large to be decisive at a Court Meeting, where a majority in number also counts.</div><div class="thesis-item thesis-risk">&#9660;&nbsp; <strong>The timetable has already slipped.</strong> An RNS of 25 August extended the deadline to publish the Scheme Document to on or before 15 October, with Takeover Panel consent, to allow continuing engagement with aviation regulators. That is roughly a six-week slip with no matching change to the completion date.</div><div class="thesis-item thesis-risk">&#9660;&nbsp; <strong>The 49.9% cap is a tell.</strong> The rollover alternative is capped to keep the airline inside UK/EU ownership-and-control rules. Structure is being built around a regulatory constraint, which is where scheme timetables most often fail.</div><div class="thesis-item thesis-risk">&#9660;&nbsp; <strong>The market is not convinced.</strong> At 666p the shares sit 6.8% below a recommended, board-endorsed cash offer. For an agreed deal that spread is wide. The market is pricing completion risk, not doubting the price.</div>
-        <p class="text-gray-700 text-[15px] leading-relaxed mt-6">Our reading: the gap between 715p
-        and our 752p base case is not large enough to call the offer opportunistic, but it is large
-        enough that a bidder with 15% locked and a slipping timetable may have to pay for certainty.
-        We would not accept at 715p. We would also not model a bump as the base case, because that is a view on negotiation, not on value.</p>
-    </section>
-
-    <section>
-        <span class="section-label">07 &middot; Conclusion</span>
-        <div class="prose max-w-none text-gray-700 leading-relaxed text-[15px] space-y-4">
-            <p>We value easyJet at 752p against Apollo's 715p. The offer is light by about 5%, and
-            light on every beta estimate except the most conservative, where it is fair. It is not a
-            knock-down bid. It is a competent price for a business whose margin recovery is two years
-            from showing up.</p>
-            <p>The more useful conclusion is about what the number depends on. Change the discount
-            rate across its entire defensible range and the answer moves &pound;60. Change the spread
-            between revenue per seat and cost per seat by 50 basis points a year and the answer moves
-            by more than &pound;1,000. easyJet is not a rates story or a beta story. It is a
-            unit-economics story, and the only external discipline available on that is management's
-            own &pound;7&ndash;&pound;10 per seat target, which our base case reaches in FY28
-            and neither of the other two scenarios respects.</p>
-            <p><strong>We would hold, vote against at 715p, and watch the 15 October scheme document
-            deadline. If it slips again, the price is not the binding constraint. The regulator is.</strong></p>
+            <p class="chart-note">The value line is today's model value drawn back across the chart. It is not a value I worked
+            out in each past year, so read it as "where the price has gravitated", not as a trading signal.
+            Source: Yahoo Finance (EZJ.L), unadjusted closes.</p>
         </div>
     </section>
 
+    <!-- 3. Pre-bid -->
     <section>
-        <span class="section-label">Sources and Verification Status</span>
-        <p class="src-note mb-4"><strong>Primary, read at source:</strong> easyJet Annual Report and
-        Accounts 2025 (pp. 6, 8, 31, 39, 59, 144, 146, 148), ARA 2024 (p.35), ARA 2023 (pp. 34, 142,
-        146); Rule 2.7 Announcement, 6 August 2026; RNS of 25 August 2026.
-        <strong>Derived:</strong> beta, by OLS on weekly adjusted-close returns from Yahoo Finance,
-        Aug 2021 to 2 Aug 2026 (261 observations; underlying data retained).
-        <strong>Third-party:</strong> EUROCONTROL European traffic forecast for capacity scenarios;
-        Damodaran country risk premiums, January 2026 vintage, for the equity risk premium.</p>
-
-        <div class="verify-warn"><strong>Secondary and not yet verified at source.</strong>
-        The UK 10-year gilt yield of 5.30% and the market price of 666p are taken from market data
-        providers rather than from the Bank of England daily government-liability yield curve or an
-        exchange feed. The EUROCONTROL per-year low and high tables were not opened; the band is
-        applied as a uniform spread around the base rate. easyJet's FY26 guidance of c.3% seat growth
-        is taken from a search result rather than the results announcement. FY19&ndash;FY21 are
-        excluded: the driver chain could not be sourced for those years from the reports to hand.</div>
-
-        <p class="disclosure mt-8">This report is produced for educational and portfolio
-        demonstration purposes only. It does not constitute investment advice. The author holds no
-        position in easyJet plc. All figures are computed live from the accompanying valuation model;
-        none are retyped. Valuation date 16 September 2026.</p>
+        <span class="section-label">3 &middot; Before the bid, the shares were cheap</span>
+        <div class="prose-body">
+            <p>On 28 May 2026, the last day before bid news, easyJet closed at <strong>394p</strong>, 21% below my value.
+            On 19 May it had touched <strong>340p</strong>, 32% below. The price had fallen from 464p on 27 February, before the
+            Middle East conflict pushed up fuel. At 394p my model saw about 26% upside. Apollo then paid an 81% premium to that
+            price. The gap between 394p and 498p was the market being too gloomy. The gap between 498p and 715p is Apollo paying
+            for control and for its own plans.</p>
+        </div>
+        <div class="card">
+            <div class="chart-title">Where each number sits</div>
+            <div class="chart-sub">Pence per share</div>
+            <div class="chart" id="c-ladder"></div>
+            <div class="legend">
+                <span><i style="background:#257de0"></i>My model values</span>
+                <span><i style="background:#7a7a7a"></i>Market prices</span>
+                <span><i style="background:#f47230"></i>Apollo offer</span>
+            </div>
+            <p class="chart-note">Option A and Option C are my best and worst ways of ending the forecast (how plane spending and
+            depreciation settle in the long run). The headline 498p uses the middle method.</p>
+        </div>
     </section>
 
+    <!-- 4. The model -->
+    <section>
+        <span class="section-label">4 &middot; What the model says about the business</span>
+        <div class="prose-body">
+            <p>FY26 revenue grew 6% to <strong>&pound;10.7bn</strong>, but headline profit before tax fell to
+            <strong>&pound;71m</strong> from &pound;665m, as fuel per seat rose to &pound;23.34. My forecast keeps profit close to zero in
+            FY27 and FY28, while fuel per seat peaks at &pound;29.81, then recovers to &pound;936m by FY31 as fuel eases and the
+            holidays business keeps growing. Revenue reaches &pound;15.0bn in FY31.</p>
+        </div>
+        <div class="grid md:grid-cols-2 gap-6">
+            <div class="card">
+                <div class="chart-title">Revenue</div>
+                <div class="chart-sub">&pound;m, financial years to 30 September</div>
+                <div class="chart" id="c-rev"></div>
+                <div class="legend"><span><i style="background:#257de0"></i>Actual</span><span><i style="background:#a9cbf2"></i>My forecast</span></div>
+            </div>
+            <div class="card">
+                <div class="chart-title">Headline profit before tax</div>
+                <div class="chart-sub">&pound;m. FY20 and FY21 were the pandemic years.</div>
+                <div class="chart" id="c-pbt"></div>
+                <div class="legend"><span><i style="background:#257de0"></i>Actual</span><span><i style="background:#a9cbf2"></i>My forecast</span></div>
+            </div>
+            <div class="card">
+                <div class="chart-title">Fuel cost per seat</div>
+                <div class="chart-sub">&pound; per seat flown</div>
+                <div class="chart" id="c-fuel"></div>
+                <div class="legend"><span><i style="background:#257de0"></i>Actual</span><span><i style="background:#a9cbf2"></i>My forecast</span></div>
+            </div>
+            <div class="card">
+                <div class="chart-title">Net cash / (net debt), leases included</div>
+                <div class="chart-sub">&pound;m at 30 September</div>
+                <div class="chart" id="c-cash"></div>
+                <div class="legend"><span><i style="background:#257de0"></i>Actual</span><span><i style="background:#a9cbf2"></i>My forecast</span></div>
+            </div>
+        </div>
+        <p class="chart-note">The balance sheet moves from &pound;268m of net cash to about &pound;3bn of net debt, because plane
+        spending stays at around 10% of revenue while profits are thin in FY27 and FY28. Thin margins carrying heavy plane spending
+        are the main reason my value sits well below the offer.</p>
+    </section>
+
+    <!-- 5. Bridge -->
+    <section>
+        <span class="section-label">5 &middot; From company value to 498p a share</span>
+        <div class="card">
+            <div class="chart-title">Enterprise value to equity value</div>
+            <div class="chart-sub">&pound;m. Discount rate (WACC) 8.94%, long-run growth 2%.</div>
+            <div class="chart" id="c-bridge"></div>
+            <div class="legend">
+                <span><i style="background:#334155"></i>Total</span>
+                <span><i style="background:#257de0"></i>Adds value</span>
+                <span><i style="background:#f47230"></i>Takes value away</span>
+            </div>
+            <p class="chart-note">Equity value &pound;3,777m divided by 758.0m shares = 498.3p. Using 792m fully diluted shares
+            instead would give about 477p. Tax losses: the present value of tax savings from easyJet's carried-forward losses that the forecast cash flows do not already count.</p>
+        </div>
+    </section>
+
+    <!-- 6. Sensitivity -->
+    <section>
+        <span class="section-label">6 &middot; How sensitive is 498p?</span>
+        <div class="prose-body">
+            <p>The discount rate matters a lot. Long-run growth hardly matters. That is because my model's long-run return on new
+            capital (9.37%) is close to the discount rate, so growing adds almost no value.</p>
+        </div>
+        <div class="card overflow-x-auto">
+            <table class="grid" id="t-sens" style="width:100%"></table>
+            <p class="chart-note">Value per share in pence. Rows: WACC. Columns: long-run growth. Outlined: my headline case. Blue: above the 715p offer. Orange: below the 394p pre-bid price.</p>
+        </div>
+    </section>
+
+    <!-- 7. Reverse DCF -->
+    <section>
+        <span class="section-label">7 &middot; What you must believe to get to 715p</span>
+        <div class="card overflow-x-auto">
+            <table class="grid">
+                <thead><tr><th class="left">Change one assumption at a time</th><th>My model</th><th>Needed for 715p</th><th>What it means</th></tr></thead>
+                <tbody>
+                <tr><td class="left">Airline revenue per seat growth, FY29 on</td><td>2.0% a year</td><td><strong>2.45% a year</strong></td><td class="left">Above the recent average of about 1.9%</td></tr>
+                <tr><td class="left">Airline other cost per seat growth, FY29 on</td><td>2.0% a year</td><td><strong>1.26% a year</strong></td><td class="left">Real cost cuts every year; costs rose 0.9% to 9.2% a year in FY23 to FY26</td></tr>
+                <tr><td class="left">Seat growth, FY30 on</td><td>0.7% a year</td><td><strong>4.5% a year</strong></td><td class="left">And that is before paying for the extra planes</td></tr>
+                <tr><td class="left">Discount rate (WACC)</td><td>8.94%</td><td><strong>7.70%</strong></td><td class="left">Below my whole WACC range of 8.48% to 9.22%</td></tr>
+                <tr><td class="left">Long-run growth</td><td>2.0%</td><td><strong>Not reachable</strong></td><td class="left">0% gives 488p, 4% gives 516p</td></tr>
+                </tbody>
+            </table>
+            <p class="chart-note">The three business cases each need a long-run operating margin of 7.3% to 8.1% for ever, against 6.7% in my model
+            and 5.8% to 7.0% in FY23 to FY25.</p>
+        </div>
+    </section>
+
+    <!-- 8. Deal risk -->
+    <section>
+        <span class="section-label">8 &middot; Can the deal still fail?</span>
+        <div class="point risk"><strong>Shareholders have approved it</strong> (97.07% at the court meeting, 11 November 2026). The UK,
+            German and Austrian competition reviews were cleared by October.</div>
+        <div class="point risk"><strong>Still open:</strong> foreign-investment approvals in Austria, Italy, Spain and the UK, Egyptian
+            merger control, confirmation that no airline licence will be suspended, and the High Court sanction. Completion is
+            expected in Q1 2027. The long-stop date is 6 August 2027.</div>
+        <div class="point risk"><strong>The key question is ownership and control.</strong> EU rules need EU owners with more than
+            50% and effective control. Apollo will hold up to 49.9% of the new parent. Unions have asked regulators to check
+            "effective control". Unlike past failed airline deals, Apollo owns no competing European airline, so route overlap
+            is not the issue.</div>
+    </section>
+
+    <section>
+        <span class="section-label">Sources</span>
+        <p class="src-note"><strong>Model:</strong> my easyJet three-statement model and DCF (FY18 to FY26 from easyJet annual
+        reports 2019 to 2025 and the FY26 results of 25 November 2026; forecast FY27 to FY31). <strong>Deal facts:</strong>
+        Rule 2.7 announcement (6 August 2026), Scheme Document (15 October 2026, pages 18, 29 to 38, 50, 82 to 85, 168),
+        Court and General Meeting results (11 November 2026). <strong>Prices:</strong> Yahoo Finance, EZJ.L daily closes,
+        unadjusted, to 14 December 2026.</p>
+        <p class="src-note mt-4">Personal research produced for learning and portfolio purposes. It is not investment advice.
+        Valuation date 30 September 2026.</p>
+    </section>
 </main>
 
 <footer class="border-t border-blue-100 bg-white py-8 text-center text-sm text-gray-400 mt-8">
@@ -429,30 +286,216 @@ by OLS on a pre-offer window.">
     <a href="../index.html" class="text-blue-500 hover:text-blue-600">harshwalia.com</a>
 </footer>
 
+<div class="tt" id="tt"></div>
 
 <script>
-/* Show a swipe hint above any table that is actually wider than its container.
-   Re-evaluated on resize so it disappears when the viewport is wide enough. */
-(function () {
-  function sync() {
-    document.querySelectorAll('.overflow-x-auto').forEach(function (box) {
-      var overflows = box.scrollWidth > box.clientWidth + 2;
-      var hint = box.previousElementSibling;
-      var has = hint && hint.classList && hint.classList.contains('swipe-hint');
-      if (overflows && !has) {
-        var el = document.createElement('div');
-        el.className = 'swipe-hint';
-        el.textContent = 'Swipe for more columns';
-        box.parentNode.insertBefore(el, box);
-      } else if (!overflows && has) {
-        hint.remove();
-      }
+var PRICE = [["2021-11-01",625.6],["2021-11-02",609.4],["2021-11-03",613.8],["2021-11-04",619.8],["2021-11-05",657.2],["2021-11-08",650.4],["2021-11-09",630.4],["2021-11-10",622.0],["2021-11-11",614.2],["2021-11-12",598.0],["2021-11-15",588.8],["2021-11-16",580.2],["2021-11-17",573.6],["2021-11-18",570.6],["2021-11-19",555.2],["2021-11-22",548.4],["2021-11-23",555.4],["2021-11-24",557.0],["2021-11-25",564.4],["2021-11-26",499.8],["2021-11-29",502.6],["2021-11-30",496.5],["2021-12-01",518.0],["2021-12-02",531.2],["2021-12-03",528.2],["2021-12-06",556.0],["2021-12-07",554.2],["2021-12-08",550.2],["2021-12-09",536.2],["2021-12-10",525.6],["2021-12-13",503.8],["2021-12-14",507.6],["2021-12-15",485.9],["2021-12-16",495.5],["2021-12-17",508.4],["2021-12-20",506.4],["2021-12-21",533.2],["2021-12-22",536.8],["2021-12-23",552.2],["2021-12-24",563.0],["2021-12-29",550.2],["2021-12-30",557.0],["2021-12-31",556.0],["2022-01-04",607.4],["2022-01-05",616.6],["2022-01-06",624.2],["2022-01-07",621.8],["2022-01-10",633.8],["2022-01-11",629.6],["2022-01-12",621.0],["2022-01-13",635.0],["2022-01-14",635.6],["2022-01-17",639.8],["2022-01-18",634.0],["2022-01-19",625.2],["2022-01-20",645.8],["2022-01-21",628.2],["2022-01-24",594.8],["2022-01-25",603.8],["2022-01-26",635.4],["2022-01-27",635.8],["2022-01-28",618.6],["2022-01-31",618.6],["2022-02-01",637.8],["2022-02-02",627.4],["2022-02-03",627.4],["2022-02-04",627.0],["2022-02-07",649.6],["2022-02-08",675.6],["2022-02-09",699.8],["2022-02-10",727.4],["2022-02-11",706.0],["2022-02-14",694.2],["2022-02-15",715.2],["2022-02-16",714.8],["2022-02-17",690.0],["2022-02-18",674.4],["2022-02-21",658.2],["2022-02-22",669.0],["2022-02-23",646.4],["2022-02-24",597.2],["2022-02-25",626.2],["2022-02-28",602.6],["2022-03-01",546.2],["2022-03-02",551.6],["2022-03-03",510.8],["2022-03-04",475.3],["2022-03-07",439.5],["2022-03-08",447.0],["2022-03-09",503.2],["2022-03-10",482.4],["2022-03-11",484.3],["2022-03-14",506.2],["2022-03-15",522.8],["2022-03-16",550.2],["2022-03-17",530.2],["2022-03-18",538.6],["2022-03-21",520.4],["2022-03-22",528.0],["2022-03-23",515.2],["2022-03-24",509.2],["2022-03-25",516.4],["2022-03-28",535.8],["2022-03-29",569.8],["2022-03-30",550.4],["2022-03-31",556.6],["2022-04-01",555.0],["2022-04-04",553.8],["2022-04-05",539.2],["2022-04-06",524.0],["2022-04-07",519.2],["2022-04-08",523.2],["2022-04-11",542.6],["2022-04-12",552.4],["2022-04-13",556.2],["2022-04-14",574.2],["2022-04-19",562.2],["2022-04-20",564.2],["2022-04-21",591.8],["2022-04-22",568.4],["2022-04-25",568.4],["2022-04-26",553.2],["2022-04-27",556.0],["2022-04-28",558.4],["2022-04-29",561.0],["2022-05-03",551.2],["2022-05-04",534.6],["2022-05-05",517.8],["2022-05-06",510.4],["2022-05-09",492.0],["2022-05-10",490.3],["2022-05-11",505.4],["2022-05-12",490.2],["2022-05-13",498.7],["2022-05-16",499.6],["2022-05-17",503.2],["2022-05-18",501.0],["2022-05-19",501.6],["2022-05-20",517.4],["2022-05-23",526.6],["2022-05-24",496.5],["2022-05-25",508.4],["2022-05-26",524.6],["2022-05-27",532.0],["2022-05-30",535.2],["2022-05-31",517.6],["2022-06-01",507.4],["2022-06-06",496.9],["2022-06-07",488.0],["2022-06-08",478.5],["2022-06-09",467.3],["2022-06-10",452.2],["2022-06-13",423.2],["2022-06-14",410.1],["2022-06-15",425.0],["2022-06-16",410.1],["2022-06-17",437.0],["2022-06-20",443.7],["2022-06-21",415.7],["2022-06-22",412.3],["2022-06-23",398.4],["2022-06-24",394.9],["2022-06-27",403.6],["2022-06-28",411.7],["2022-06-29",386.6],["2022-06-30",366.6],["2022-07-01",376.9],["2022-07-04",360.3],["2022-07-05",345.5],["2022-07-06",357.2],["2022-07-07",372.5],["2022-07-08",376.4],["2022-07-11",358.9],["2022-07-12",369.4],["2022-07-13",356.0],["2022-07-14",364.4],["2022-07-15",374.1],["2022-07-18",382.7],["2022-07-19",393.6],["2022-07-20",390.4],["2022-07-21",382.9],["2022-07-22",379.1],["2022-07-25",373.8],["2022-07-26",373.3],["2022-07-27",390.7],["2022-07-28",389.9],["2022-07-29",399.4],["2022-08-01",394.9],["2022-08-02",396.2],["2022-08-03",402.4],["2022-08-04",405.9],["2022-08-05",399.9],["2022-08-08",405.2],["2022-08-09",396.1],["2022-08-10",406.9],["2022-08-11",404.5],["2022-08-12",407.6],["2022-08-15",422.6],["2022-08-16",423.9],["2022-08-17",404.7],["2022-08-18",408.7],["2022-08-19",383.0],["2022-08-22",364.5],["2022-08-23",364.5],["2022-08-24",363.3],["2022-08-25",363.7],["2022-08-26",354.0],["2022-08-30",355.8],["2022-08-31",359.8],["2022-09-01",347.7],["2022-09-02",359.6],["2022-09-05",352.7],["2022-09-06",367.4],["2022-09-07",366.2],["2022-09-08",355.3],["2022-09-09",358.9],["2022-09-12",365.0],["2022-09-13",353.7],["2022-09-14",347.0],["2022-09-15",359.0],["2022-09-16",346.0],["2022-09-20",352.6],["2022-09-21",340.9],["2022-09-22",322.4],["2022-09-23",306.6],["2022-09-26",301.6],["2022-09-27",300.8],["2022-09-28",297.0],["2022-09-29",292.7],["2022-09-30",296.4],["2022-10-03",287.8],["2022-10-04",301.3],["2022-10-05",289.0],["2022-10-06",295.4],["2022-10-07",294.4],["2022-10-10",296.0],["2022-10-11",295.5],["2022-10-12",285.1],["2022-10-13",292.7],["2022-10-14",306.3],["2022-10-17",324.5],["2022-10-18",325.7],["2022-10-19",328.5],["2022-10-20",327.6],["2022-10-21",320.9],["2022-10-24",312.8],["2022-10-25",316.6],["2022-10-26",335.8],["2022-10-27",342.8],["2022-10-28",328.5],["2022-10-31",348.4],["2022-11-01",354.0],["2022-11-02",342.9],["2022-11-03",347.4],["2022-11-04",356.0],["2022-11-07",366.2],["2022-11-08",381.7],["2022-11-09",380.9],["2022-11-10",399.9],["2022-11-11",412.5],["2022-11-14",421.0],["2022-11-15",416.7],["2022-11-16",390.8],["2022-11-17",388.9],["2022-11-18",387.9],["2022-11-21",388.1],["2022-11-22",375.9],["2022-11-23",386.6],["2022-11-24",394.1],["2022-11-25",404.9],["2022-11-28",393.0],["2022-11-29",382.9],["2022-11-30",391.1],["2022-12-01",387.6],["2022-12-02",391.5],["2022-12-05",392.6],["2022-12-06",390.8],["2022-12-07",379.3],["2022-12-08",375.9],["2022-12-09",383.6],["2022-12-12",379.8],["2022-12-13",369.8],["2022-12-14",363.1],["2022-12-15",367.0],["2022-12-16",351.3],["2022-12-19",347.0],["2022-12-20",338.9],["2022-12-21",345.5],["2022-12-22",337.7],["2022-12-23",340.7],["2022-12-28",332.8],["2022-12-29",332.3],["2022-12-30",324.6],["2023-01-03",330.0],["2023-01-04",354.7],["2023-01-05",375.6],["2023-01-06",372.2],["2023-01-09",388.9],["2023-01-10",392.6],["2023-01-11",392.6],["2023-01-12",418.2],["2023-01-13",431.3],["2023-01-16",441.9],["2023-01-17",435.9],["2023-01-18",440.3],["2023-01-19",436.1],["2023-01-20",450.0],["2023-01-23",450.0],["2023-01-24",468.0],["2023-01-25",513.4],["2023-01-26",515.0],["2023-01-27",507.2],["2023-01-30",498.7],["2023-01-31",491.9],["2023-02-01",483.0],["2023-02-02",497.6],["2023-02-03",496.2],["2023-02-06",495.0],["2023-02-07",484.1],["2023-02-08",480.7],["2023-02-09",484.3],["2023-02-10",463.9],["2023-02-13",470.2],["2023-02-14",488.6],["2023-02-15",501.0],["2023-02-16",500.4],["2023-02-17",506.2],["2023-02-20",491.6],["2023-02-21",482.0],["2023-02-22",474.1],["2023-02-23",489.0],["2023-02-24",476.9],["2023-02-27",491.9],["2023-02-28",486.4],["2023-03-01",492.8],["2023-03-02",484.7],["2023-03-03",505.0],["2023-03-06",516.2],["2023-03-07",520.8],["2023-03-08",515.0],["2023-03-09",512.2],["2023-03-10",503.6],["2023-03-13",483.4],["2023-03-14",505.2],["2023-03-15",470.2],["2023-03-16",487.3],["2023-03-17",460.7],["2023-03-20",470.0],["2023-03-21",481.4],["2023-03-22",484.9],["2023-03-23",477.0],["2023-03-24",467.3],["2023-03-27",474.9],["2023-03-28",476.1],["2023-03-29",492.2],["2023-03-30",501.0],["2023-03-31",518.4],["2023-04-03",512.2],["2023-04-04",512.6],["2023-04-05",494.2],["2023-04-06",497.7],["2023-04-11",501.4],["2023-04-12",490.7],["2023-04-13",489.6],["2023-04-14",488.1],["2023-04-17",511.0],["2023-04-18",519.2],["2023-04-19",512.4],["2023-04-20",516.6],["2023-04-21",511.8],["2023-04-24",506.4],["2023-04-25",496.4],["2023-04-26",488.5],["2023-04-27",489.5],["2023-04-28",497.6],["2023-05-02",491.4],["2023-05-03",489.6],["2023-05-04",478.4],["2023-05-05",486.3],["2023-05-09",489.2],["2023-05-10",489.3],["2023-05-11",492.8],["2023-05-12",488.8],["2023-05-15",494.3],["2023-05-16",505.8],["2023-05-17",520.4],["2023-05-18",528.0],["2023-05-19",502.0],["2023-05-22",501.6],["2023-05-23",499.9],["2023-05-24",488.4],["2023-05-25",484.5],["2023-05-26",485.4],["2023-05-30",477.5],["2023-05-31",471.3],["2023-06-01",472.3],["2023-06-02",483.9],["2023-06-05",482.9],["2023-06-06",483.9],["2023-06-07",488.2],["2023-06-08",491.2],["2023-06-09",491.5],["2023-06-12",495.0],["2023-06-13",497.7],["2023-06-14",493.2],["2023-06-15",492.4],["2023-06-16",507.2],["2023-06-19",508.2],["2023-06-20",503.6],["2023-06-21",501.6],["2023-06-22",495.2],["2023-06-23",472.0],["2023-06-26",473.7],["2023-06-27",482.3],["2023-06-28",486.6],["2023-06-29",486.0],["2023-06-30",482.6],["2023-07-03",495.4],["2023-07-04",495.0],["2023-07-05",499.5],["2023-07-06",479.3],["2023-07-07",488.1],["2023-07-10",491.1],["2023-07-11",495.0],["2023-07-12",491.8],["2023-07-13",495.9],["2023-07-14",477.8],["2023-07-17",478.6],["2023-07-18",485.9],["2023-07-19",494.9],["2023-07-20",475.6],["2023-07-21",476.5],["2023-07-24",455.4],["2023-07-25",446.0],["2023-07-26",446.9],["2023-07-27",450.2],["2023-07-28",450.2],["2023-07-31",452.3],["2023-08-01",451.7],["2023-08-02",446.5],["2023-08-03",442.1],["2023-08-04",451.3],["2023-08-07",452.7],["2023-08-08",454.0],["2023-08-09",445.5],["2023-08-10",450.0],["2023-08-11",447.8],["2023-08-14",445.8],["2023-08-15",439.0],["2023-08-16",441.3],["2023-08-17",431.7],["2023-08-18",426.5],["2023-08-21",424.7],["2023-08-22",430.2],["2023-08-23",432.3],["2023-08-24",424.0],["2023-08-25",412.4],["2023-08-29",417.3],["2023-08-30",418.1],["2023-08-31",423.2],["2023-09-01",425.0],["2023-09-04",432.1],["2023-09-05",435.4],["2023-09-06",421.0],["2023-09-07",426.9],["2023-09-08",431.5],["2023-09-11",441.1],["2023-09-12",455.7],["2023-09-13",454.1],["2023-09-14",446.9],["2023-09-15",445.7],["2023-09-18",434.1],["2023-09-19",422.6],["2023-09-20",430.7],["2023-09-21",434.1],["2023-09-22",434.4],["2023-09-25",422.3],["2023-09-26",420.0],["2023-09-27",418.6],["2023-09-28",418.1],["2023-09-29",427.3],["2023-10-02",432.3],["2023-10-03",421.1],["2023-10-04",422.4],["2023-10-05",438.3],["2023-10-06",449.3],["2023-10-09",423.0],["2023-10-10",440.0],["2023-10-11",436.8],["2023-10-12",406.3],["2023-10-13",391.2],["2023-10-16",391.8],["2023-10-17",390.6],["2023-10-18",374.6],["2023-10-19",364.4],["2023-10-20",359.9],["2023-10-23",364.4],["2023-10-24",365.1],["2023-10-25",365.4],["2023-10-26",367.1],["2023-10-27",363.7],["2023-10-30",372.0],["2023-10-31",366.0],["2023-11-01",370.1],["2023-11-02",377.9],["2023-11-03",391.2],["2023-11-06",396.0],["2023-11-07",398.0],["2023-11-08",404.8],["2023-11-09",404.4],["2023-11-10",394.1],["2023-11-13",408.0],["2023-11-14",415.3],["2023-11-15",428.0],["2023-11-16",426.9],["2023-11-17",435.7],["2023-11-20",435.4],["2023-11-21",417.0],["2023-11-22",422.0],["2023-11-23",407.9],["2023-11-24",405.0],["2023-11-27",405.0],["2023-11-28",421.2],["2023-11-29",446.4],["2023-11-30",453.3],["2023-12-01",472.8],["2023-12-04",474.8],["2023-12-05",468.7],["2023-12-06",482.9],["2023-12-07",483.4],["2023-12-08",480.8],["2023-12-11",477.2],["2023-12-12",490.5],["2023-12-13",490.7],["2023-12-14",502.6],["2023-12-15",500.8],["2023-12-18",498.3],["2023-12-19",502.2],["2023-12-20",508.2],["2023-12-21",517.2],["2023-12-22",518.0],["2023-12-27",513.6],["2023-12-28",510.4],["2023-12-29",510.0],["2024-01-02",503.6],["2024-01-03",481.7],["2024-01-04",497.2],["2024-01-05",499.2],["2024-01-08",509.0],["2024-01-09",516.0],["2024-01-10",509.2],["2024-01-11",514.2],["2024-01-12",503.0],["2024-01-15",502.6],["2024-01-16",495.1],["2024-01-17",493.6],["2024-01-18",498.4],["2024-01-19",495.0],["2024-01-22",499.1],["2024-01-23",508.2],["2024-01-24",520.2],["2024-01-25",536.2],["2024-01-26",528.8],["2024-01-29",547.2],["2024-01-30",554.2],["2024-01-31",556.2],["2024-02-01",558.8],["2024-02-02",575.2],["2024-02-05",568.4],["2024-02-06",567.2],["2024-02-07",566.8],["2024-02-08",558.2],["2024-02-09",549.8],["2024-02-12",546.8],["2024-02-13",553.4],["2024-02-14",562.0],["2024-02-15",568.2],["2024-02-16",561.0],["2024-02-19",567.2],["2024-02-20",558.4],["2024-02-21",556.4],["2024-02-22",556.0],["2024-02-23",545.8],["2024-02-26",557.2],["2024-02-27",559.2],["2024-02-28",542.0],["2024-02-29",543.8],["2024-03-01",556.8],["2024-03-04",550.8],["2024-03-05",538.0],["2024-03-06",551.6],["2024-03-07",554.0],["2024-03-08",543.6],["2024-03-11",550.0],["2024-03-12",542.4],["2024-03-13",537.4],["2024-03-14",519.2],["2024-03-15",529.6],["2024-03-18",534.0],["2024-03-19",539.0],["2024-03-20",536.2],["2024-03-21",550.6],["2024-03-22",546.2],["2024-03-25",539.0],["2024-03-26",552.0],["2024-03-27",557.6],["2024-03-28",570.8],["2024-04-02",553.0],["2024-04-03",555.2],["2024-04-04",569.8],["2024-04-05",559.2],["2024-04-08",577.8],["2024-04-09",573.6],["2024-04-10",571.0],["2024-04-11",550.4],["2024-04-12",527.0],["2024-04-15",521.8],["2024-04-16",512.0],["2024-04-17",518.2],["2024-04-18",530.0],["2024-04-19",535.2],["2024-04-22",547.2],["2024-04-23",545.0],["2024-04-24",536.2],["2024-04-25",533.0],["2024-04-26",538.2],["2024-04-29",539.0],["2024-04-30",538.6],["2024-05-01",536.2],["2024-05-02",546.8],["2024-05-03",541.6],["2024-05-07",510.2],["2024-05-08",524.8],["2024-05-09",522.8],["2024-05-10",525.0],["2024-05-13",523.4],["2024-05-14",525.0],["2024-05-15",529.4],["2024-05-16",497.7],["2024-05-17",490.8],["2024-05-20",474.9],["2024-05-21",464.9],["2024-05-22",465.6],["2024-05-23",456.6],["2024-05-24",457.5],["2024-05-28",463.9],["2024-05-29",456.6],["2024-05-30",460.4],["2024-05-31",460.0],["2024-06-03",475.4],["2024-06-04",485.5],["2024-06-05",487.3],["2024-06-06",473.1],["2024-06-07",463.1],["2024-06-10",459.7],["2024-06-11",459.3],["2024-06-12",464.8],["2024-06-13",455.0],["2024-06-14",447.5],["2024-06-17",450.4],["2024-06-18",452.1],["2024-06-19",455.1],["2024-06-20",451.1],["2024-06-21",448.9],["2024-06-24",455.2],["2024-06-25",463.6],["2024-06-26",457.8],["2024-06-27",452.9],["2024-06-28",457.7],["2024-07-01",449.3],["2024-07-02",444.2],["2024-07-03",462.9],["2024-07-04",458.8],["2024-07-05",465.4],["2024-07-08",471.6],["2024-07-09",465.4],["2024-07-10",478.3],["2024-07-11",493.9],["2024-07-12",492.2],["2024-07-15",492.9],["2024-07-16",490.9],["2024-07-17",486.6],["2024-07-18",468.7],["2024-07-19",459.0],["2024-07-22",426.3],["2024-07-23",427.7],["2024-07-24",440.7],["2024-07-25",457.7],["2024-07-26",463.6],["2024-07-29",454.4],["2024-07-30",458.8],["2024-07-31",450.6],["2024-08-01",431.6],["2024-08-02",429.0],["2024-08-05",421.5],["2024-08-06",424.1],["2024-08-07",418.9],["2024-08-08",423.3],["2024-08-09",436.7],["2024-08-12",432.1],["2024-08-13",432.6],["2024-08-14",432.8],["2024-08-15",437.0],["2024-08-16",436.2],["2024-08-19",433.2],["2024-08-20",438.7],["2024-08-21",439.0],["2024-08-22",446.5],["2024-08-23",447.9],["2024-08-27",478.8],["2024-08-28",469.1],["2024-08-29",479.2],["2024-08-30",475.1],["2024-09-02",475.0],["2024-09-03",488.0],["2024-09-04",480.5],["2024-09-05",483.5],["2024-09-06",478.4],["2024-09-09",481.9],["2024-09-10",485.9],["2024-09-11",487.8],["2024-09-12",491.1],["2024-09-13",491.0],["2024-09-16",487.3],["2024-09-17",517.4],["2024-09-18",511.8],["2024-09-19",527.6],["2024-09-20",519.2],["2024-09-23",512.8],["2024-09-24",510.0],["2024-09-25",521.2],["2024-09-26",530.6],["2024-09-27",540.2],["2024-09-30",520.0],["2024-10-01",501.6],["2024-10-02",484.0],["2024-10-03",480.3],["2024-10-04",493.0],["2024-10-07",490.9],["2024-10-08",494.0],["2024-10-09",497.6],["2024-10-10",496.7],["2024-10-11",495.6],["2024-10-14",502.2],["2024-10-15",518.0],["2024-10-16",527.4],["2024-10-17",524.8],["2024-10-18",520.6],["2024-10-21",507.6],["2024-10-22",514.0],["2024-10-23",510.4],["2024-10-24",511.6],["2024-10-25",506.6],["2024-10-28",520.4],["2024-10-29",510.8],["2024-10-30",515.8],["2024-10-31",510.8],["2024-11-01",521.0],["2024-11-04",524.4],["2024-11-05",536.8],["2024-11-06",534.4],["2024-11-07",536.8],["2024-11-08",541.4],["2024-11-11",542.0],["2024-11-12",521.4],["2024-11-13",519.4],["2024-11-14",517.4],["2024-11-15",536.8],["2024-11-18",524.4],["2024-11-19",526.2],["2024-11-20",516.4],["2024-11-21",511.8],["2024-11-22",516.6],["2024-11-25",538.4],["2024-11-26",540.4],["2024-11-27",538.2],["2024-11-28",552.4],["2024-11-29",552.8],["2024-12-02",546.8],["2024-12-03",564.8],["2024-12-04",566.0],["2024-12-05",575.8],["2024-12-06",574.4],["2024-12-09",578.2],["2024-12-10",577.2],["2024-12-11",577.4],["2024-12-12",583.0],["2024-12-13",586.6],["2024-12-16",581.4],["2024-12-17",577.6],["2024-12-18",581.0],["2024-12-19",573.4],["2024-12-20",571.6],["2024-12-23",570.6],["2024-12-24",573.4],["2024-12-27",563.4],["2024-12-30",560.8],["2024-12-31",560.0],["2025-01-02",557.4],["2025-01-03",540.4],["2025-01-06",535.2],["2025-01-07",537.8],["2025-01-08",522.6],["2025-01-09",517.4],["2025-01-10",507.8],["2025-01-13",494.2],["2025-01-14",493.8],["2025-01-15",506.2],["2025-01-16",497.5],["2025-01-17",504.0],["2025-01-20",507.0],["2025-01-21",511.2],["2025-01-22",484.8],["2025-01-23",489.2],["2025-01-24",486.5],["2025-01-27",492.4],["2025-01-28",495.5],["2025-01-29",490.7],["2025-01-30",511.6],["2025-01-31",511.8],["2025-02-03",506.0],["2025-02-04",503.0],["2025-02-05",505.0],["2025-02-06",529.2],["2025-02-07",530.0],["2025-02-10",523.2],["2025-02-11",509.2],["2025-02-12",519.8],["2025-02-13",520.8],["2025-02-14",518.6],["2025-02-17",523.6],["2025-02-18",517.6],["2025-02-19",497.3],["2025-02-20",489.8],["2025-02-21",492.6],["2025-02-24",492.0],["2025-02-25",491.4],["2025-02-26",499.2],["2025-02-27",505.2],["2025-02-28",505.4],["2025-03-03",503.4],["2025-03-04",478.2],["2025-03-05",504.8],["2025-03-06",504.6],["2025-03-07",499.7],["2025-03-10",494.0],["2025-03-11",484.8],["2025-03-12",481.1],["2025-03-13",473.8],["2025-03-14",486.6],["2025-03-17",489.0],["2025-03-18",491.6],["2025-03-19",492.3],["2025-03-20",490.0],["2025-03-21",485.8],["2025-03-24",484.5],["2025-03-25",489.0],["2025-03-26",480.6],["2025-03-27",473.2],["2025-03-28",459.5],["2025-03-31",442.3],["2025-04-01",452.4],["2025-04-02",450.5],["2025-04-03",441.0],["2025-04-04",431.5],["2025-04-07",427.4],["2025-04-08",437.6],["2025-04-09",432.8],["2025-04-10",452.8],["2025-04-11",453.1],["2025-04-14",469.3],["2025-04-15",473.4],["2025-04-16",475.0],["2025-04-17",468.5],["2025-04-22",476.3],["2025-04-23",494.3],["2025-04-24",492.8],["2025-04-25",489.0],["2025-04-28",488.2],["2025-04-29",495.5],["2025-04-30",494.6],["2025-05-01",514.6],["2025-05-02",524.0],["2025-05-06",521.2],["2025-05-07",523.0],["2025-05-08",529.6],["2025-05-09",523.8],["2025-05-12",532.0],["2025-05-13",544.0],["2025-05-14",546.6],["2025-05-15",548.0],["2025-05-16",542.8],["2025-05-19",560.0],["2025-05-20",564.0],["2025-05-21",564.6],["2025-05-22",549.8],["2025-05-23",554.0],["2025-05-27",555.8],["2025-05-28",561.4],["2025-05-29",570.4],["2025-05-30",576.2],["2025-06-02",579.4],["2025-06-03",580.4],["2025-06-04",585.2],["2025-06-05",581.4],["2025-06-06",586.0],["2025-06-09",587.0],["2025-06-10",587.8],["2025-06-11",581.0],["2025-06-12",558.8],["2025-06-13",543.6],["2025-06-16",550.8],["2025-06-17",535.8],["2025-06-18",537.6],["2025-06-19",521.6],["2025-06-20",519.0],["2025-06-23",506.6],["2025-06-24",539.0],["2025-06-25",525.2],["2025-06-26",529.8],["2025-06-27",532.4],["2025-06-30",532.2],["2025-07-01",532.8],["2025-07-02",525.8],["2025-07-03",531.6],["2025-07-04",522.8],["2025-07-07",531.6],["2025-07-08",539.0],["2025-07-09",525.6],["2025-07-10",524.2],["2025-07-11",520.2],["2025-07-14",523.6],["2025-07-15",525.4],["2025-07-16",525.8],["2025-07-17",500.0],["2025-07-18",499.9],["2025-07-21",506.6],["2025-07-22",492.2],["2025-07-23",495.5],["2025-07-24",497.3],["2025-07-25",495.9],["2025-07-28",491.8],["2025-07-29",487.8],["2025-07-30",483.4],["2025-07-31",493.7],["2025-08-01",483.4],["2025-08-04",489.4],["2025-08-05",493.1],["2025-08-06",493.8],["2025-08-07",503.2],["2025-08-08",507.6],["2025-08-11",502.0],["2025-08-12",507.0],["2025-08-13",504.4],["2025-08-14",511.4],["2025-08-15",515.8],["2025-08-18",511.8],["2025-08-19",518.6],["2025-08-20",508.4],["2025-08-21",502.8],["2025-08-22",510.6],["2025-08-26",506.0],["2025-08-27",490.2],["2025-08-28",495.4],["2025-08-29",489.6],["2025-09-01",489.2],["2025-09-02",477.8],["2025-09-03",486.8],["2025-09-04",466.3],["2025-09-05",469.8],["2025-09-08",468.8],["2025-09-09",471.4],["2025-09-10",461.1],["2025-09-11",465.6],["2025-09-12",469.3],["2025-09-15",473.0],["2025-09-16",457.2],["2025-09-17",453.4],["2025-09-18",448.4],["2025-09-19",453.2],["2025-09-22",447.3],["2025-09-23",457.2],["2025-09-24",451.9],["2025-09-25",451.4],["2025-09-26",455.3],["2025-09-29",460.6],["2025-09-30",464.0],["2025-10-01",462.3],["2025-10-02",463.1],["2025-10-03",471.3],["2025-10-06",468.1],["2025-10-07",465.4],["2025-10-08",471.5],["2025-10-09",471.5],["2025-10-10",462.9],["2025-10-13",464.0],["2025-10-14",501.2],["2025-10-15",480.7],["2025-10-16",489.7],["2025-10-17",487.9],["2025-10-20",486.0],["2025-10-21",480.3],["2025-10-22",493.3],["2025-10-23",479.5],["2025-10-24",486.1],["2025-10-27",486.0],["2025-10-28",482.1],["2025-10-29",476.5],["2025-10-30",480.1],["2025-10-31",484.5],["2025-11-03",490.8],["2025-11-04",480.3],["2025-11-05",484.1],["2025-11-06",478.5],["2025-11-07",471.4],["2025-11-10",474.7],["2025-11-11",478.6],["2025-11-12",473.7],["2025-11-13",477.0],["2025-11-14",469.2],["2025-11-17",461.2],["2025-11-18",455.8],["2025-11-19",462.1],["2025-11-20",458.0],["2025-11-21",463.8],["2025-11-24",480.4],["2025-11-25",473.1],["2025-11-26",483.0],["2025-11-27",485.0],["2025-11-28",499.4],["2025-12-01",493.5],["2025-12-02",492.6],["2025-12-03",485.5],["2025-12-04",489.2],["2025-12-05",489.7],["2025-12-08",484.6],["2025-12-09",478.3],["2025-12-10",476.4],["2025-12-11",485.1],["2025-12-12",488.0],["2025-12-15",496.9],["2025-12-16",512.8],["2025-12-17",512.2],["2025-12-18",516.0],["2025-12-19",515.6],["2025-12-22",513.0],["2025-12-23",506.8],["2025-12-24",509.6],["2025-12-29",505.8],["2025-12-30",510.6],["2025-12-31",510.6],["2026-01-02",513.8],["2026-01-05",515.0],["2026-01-06",522.2],["2026-01-07",504.6],["2026-01-08",505.4],["2026-01-09",502.6],["2026-01-12",492.0],["2026-01-13",489.3],["2026-01-14",481.9],["2026-01-15",484.0],["2026-01-16",485.1],["2026-01-19",483.7],["2026-01-20",477.0],["2026-01-21",483.1],["2026-01-22",496.7],["2026-01-23",481.9],["2026-01-26",476.1],["2026-01-27",470.7],["2026-01-28",475.7],["2026-01-29",473.2],["2026-01-30",477.8],["2026-02-02",491.0],["2026-02-03",490.6],["2026-02-04",495.8],["2026-02-05",484.4],["2026-02-06",486.1],["2026-02-09",486.3],["2026-02-10",481.2],["2026-02-11",478.9],["2026-02-12",478.2],["2026-02-13",481.3],["2026-02-16",485.1],["2026-02-17",491.3],["2026-02-18",492.3],["2026-02-19",475.5],["2026-02-20",473.9],["2026-02-23",469.6],["2026-02-24",470.6],["2026-02-25",462.3],["2026-02-26",476.5],["2026-02-27",464.0],["2026-03-02",450.0],["2026-03-03",431.5],["2026-03-04",433.7],["2026-03-05",412.0],["2026-03-06",408.9],["2026-03-09",395.5],["2026-03-10",401.2],["2026-03-11",397.6],["2026-03-12",380.8],["2026-03-13",369.4],["2026-03-16",362.8],["2026-03-17",361.9],["2026-03-18",367.2],["2026-03-19",350.0],["2026-03-20",353.6],["2026-03-23",362.2],["2026-03-24",353.4],["2026-03-25",358.8],["2026-03-26",356.1],["2026-03-27",351.7],["2026-03-30",348.4],["2026-03-31",347.1],["2026-04-01",364.5],["2026-04-02",360.3],["2026-04-07",357.2],["2026-04-08",392.9],["2026-04-09",382.8],["2026-04-10",386.2],["2026-04-13",377.1],["2026-04-14",396.4],["2026-04-15",391.0],["2026-04-16",371.6],["2026-04-17",394.1],["2026-04-20",382.0],["2026-04-21",375.4],["2026-04-22",365.0],["2026-04-23",367.6],["2026-04-24",358.0],["2026-04-27",357.6],["2026-04-28",350.8],["2026-04-29",347.7],["2026-04-30",351.6],["2026-05-01",357.0],["2026-05-05",343.2],["2026-05-06",373.6],["2026-05-07",373.9],["2026-05-08",361.3],["2026-05-11",363.2],["2026-05-12",360.6],["2026-05-13",351.1],["2026-05-14",348.2],["2026-05-15",344.2],["2026-05-18",339.8],["2026-05-19",339.7],["2026-05-20",347.1],["2026-05-21",350.3],["2026-05-22",370.2],["2026-05-26",376.6],["2026-05-27",392.0],["2026-05-28",394.2],["2026-05-29",398.0],["2026-06-01",437.9],["2026-06-02",465.3],["2026-06-03",458.3],["2026-06-04",470.1],["2026-06-05",471.7],["2026-06-08",466.2],["2026-06-09",480.2],["2026-06-10",477.0],["2026-06-11",490.0],["2026-06-12",500.0],["2026-06-15",500.0],["2026-06-16",505.4],["2026-06-17",504.0],["2026-06-18",509.4],["2026-06-19",504.0],["2026-06-22",518.0],["2026-06-23",529.6],["2026-06-24",539.6],["2026-06-25",574.2],["2026-06-26",583.0],["2026-06-29",582.0],["2026-06-30",558.4],["2026-07-01",559.8],["2026-07-02",558.0],["2026-07-03",558.2],["2026-07-06",610.0],["2026-07-07",597.8],["2026-07-08",591.2],["2026-07-09",588.2],["2026-07-10",672.2],["2026-07-13",675.2],["2026-07-14",680.0],["2026-07-15",674.8],["2026-07-16",676.8],["2026-07-17",671.8],["2026-07-20",662.2],["2026-07-21",663.4],["2026-07-22",585.2],["2026-07-23",601.0],["2026-07-24",618.0],["2026-07-27",620.0],["2026-07-28",612.0],["2026-07-29",611.6],["2026-07-30",624.8],["2026-07-31",630.0],["2026-08-03",642.4],["2026-08-04",637.8],["2026-08-05",651.8],["2026-08-06",670.0],["2026-08-07",671.0],["2026-08-10",675.0],["2026-08-11",673.6],["2026-08-12",673.0],["2026-08-13",673.0],["2026-08-14",671.0],["2026-08-17",672.0],["2026-08-18",669.2],["2026-08-19",670.2],["2026-08-20",670.8],["2026-08-21",671.0],["2026-08-24",673.8],["2026-08-25",676.0],["2026-08-26",673.2],["2026-08-27",674.6],["2026-08-28",674.0],["2026-09-01",669.2],["2026-09-02",673.2],["2026-09-03",672.4],["2026-09-04",670.2],["2026-09-07",671.6],["2026-09-08",670.6],["2026-09-09",668.2],["2026-09-10",668.8],["2026-09-11",667.2],["2026-09-14",666.8],["2026-09-15",668.0],["2026-09-16",668.0],["2026-09-17",668.0],["2026-09-18",667.4],["2026-09-21",670.6],["2026-09-22",672.0],["2026-09-23",670.6],["2026-09-24",670.0],["2026-09-25",675.0],["2026-09-28",674.0],["2026-09-29",677.8],["2026-09-30",677.6],["2026-10-01",677.2],["2026-10-02",680.6],["2026-10-05",677.0],["2026-10-06",678.2],["2026-10-07",679.6],["2026-10-08",681.0],["2026-10-09",680.0],["2026-10-12",677.4],["2026-10-13",675.0],["2026-10-14",676.2],["2026-10-15",683.4],["2026-10-16",683.4],["2026-10-19",683.6],["2026-10-20",681.2],["2026-10-21",680.6],["2026-10-22",679.4],["2026-10-23",679.0],["2026-10-26",680.2],["2026-10-27",680.0],["2026-10-28",679.6],["2026-10-29",681.0],["2026-10-30",679.0],["2026-11-02",679.8],["2026-11-03",679.8],["2026-11-04",688.6],["2026-11-05",690.0],["2026-11-06",684.4],["2026-11-09",687.0],["2026-11-10",690.6],["2026-11-11",689.0],["2026-11-12",689.8],["2026-11-13",690.0],["2026-11-16",689.0],["2026-11-17",689.0],["2026-11-18",689.0],["2026-11-19",689.0],["2026-11-20",688.0],["2026-11-23",688.4],["2026-11-24",689.2],["2026-11-25",689.0],["2026-11-26",691.0],["2026-11-27",690.0],["2026-11-30",689.0],["2026-12-01",690.8],["2026-12-02",691.8],["2026-12-03",693.0],["2026-12-04",694.0],["2026-12-07",694.8],["2026-12-08",693.6],["2026-12-09",693.0],["2026-12-10",693.2],["2026-12-11",698.4],["2026-12-14",700.0]];
+var C = { blue:'#257de0', blueLight:'#a9cbf2', orange:'#f47230', grey:'#7a7a7a', ink:'#1f2937', slate:'#334155',
+          text:'#374151', muted:'#6b7280', grid:'#eef1f5', axis:'#cbd5e1' };
+var YEARS = ['FY18','FY19','FY20','FY21','FY22','FY23','FY24','FY25','FY26','FY27E','FY28E','FY29E','FY30E','FY31E','Terminal'];
+var FC = [false,false,false,false,false,false,false,false,false,true,true,true,true,true,true];
+var REV  = [5898,6385,3009,1458,5769,8171,9309,10106,10737,11901,12812,13580,14271,15029,15437];
+var PBT  = [578,427,-835,-1136,-178,455,610,665,71,11,-82,265,841,936,801];
+var FUEL = [12.44,13.49,13.09,13.16,15.69,21.95,22.14,21.66,23.34,28.47,29.81,25.81,21.86,22.19,22.64];
+var CASH = [396,-326,-1125,-910,-670,41,181,602,268,-924,-3155,-3392,-3204,-3023,-3024];
+
+var NS = 'http://www.w3.org/2000/svg';
+function el(tag, a, parent) { var e = document.createElementNS(NS, tag); for (var k in a) e.setAttribute(k, a[k]); if (parent) parent.appendChild(e); return e; }
+function txt(parent, x, y, s, a) { var t = el('text', Object.assign({x:x, y:y, 'font-size':12, fill:C.muted}, a || {}), parent); t.textContent = s; return t; }
+function fmt(n) { return (n < 0 ? '(' : '') + Math.abs(Math.round(n)).toLocaleString('en-GB') + (n < 0 ? ')' : ''); }
+var tt = document.getElementById('tt');
+function showTip(evt, html) {
+    tt.innerHTML = html; tt.style.opacity = 1;
+    var x = evt.pageX + 14, y = evt.pageY - 12, w = tt.offsetWidth;
+    if (x + w > window.scrollX + document.documentElement.clientWidth - 8) x = evt.pageX - w - 14;
+    tt.style.left = x + 'px'; tt.style.top = y + 'px';
+}
+function hideTip() { tt.style.opacity = 0; }
+function niceTicks(lo, hi, n) {
+    var span = hi - lo, step = Math.pow(10, Math.floor(Math.log10(span / n))), err = span / n / step;
+    step *= err >= 7.5 ? 10 : err >= 3.5 ? 5 : err >= 1.5 ? 2 : 1;
+    var t = [], v = Math.floor(lo / step) * step; for (; v <= hi + 1e-9; v += step) t.push(Math.round(v * 100) / 100);
+    return t;
+}
+
+/* ---------- Price vs value ---------- */
+function drawPrice() {
+    var box = document.getElementById('c-price'); box.innerHTML = '';
+    var W = box.clientWidth, H = W < 600 ? 320 : 400, m = {l:46, r: W < 600 ? 74 : 104, t:16, b:28};
+    var svg = el('svg', {viewBox:'0 0 ' + W + ' ' + H, height:H}, box);
+    var pts = PRICE.map(function (d) { return [new Date(d[0] + 'T00:00:00').getTime(), d[1]]; });
+    var x0 = pts[0][0], x1 = pts[pts.length - 1][0], y0 = 250, y1 = 780;
+    var X = function (t) { return m.l + (t - x0) / (x1 - x0) * (W - m.l - m.r); };
+    var Y = function (v) { return m.t + (y1 - v) / (y1 - y0) * (H - m.t - m.b); };
+    [300,400,500,600,700].forEach(function (v) {
+        el('line', {x1:m.l, x2:W - m.r, y1:Y(v), y2:Y(v), stroke:C.grid}, svg);
+        txt(svg, m.l - 8, Y(v) + 4, v + 'p', {'text-anchor':'end'});
     });
-  }
-  window.addEventListener('load', sync);
-  window.addEventListener('resize', sync);
-  if (document.readyState === 'complete') sync();
-})();
+    for (var yr = 2022; yr <= 2026; yr++) {
+        var t = new Date(yr + '-01-01T00:00:00').getTime(); if (t < x0) continue;
+        el('line', {x1:X(t), x2:X(t), y1:H - m.b, y2:H - m.b + 5, stroke:C.axis}, svg);
+        txt(svg, X(t), H - 8, String(yr), {'text-anchor':'middle'});
+    }
+    el('rect', {x:m.l, y:Y(568.6), width:W - m.l - m.r, height:Y(460) - Y(568.6), fill:'rgba(37,125,224,.13)'}, svg);
+    el('line', {x1:m.l, x2:W - m.r, y1:Y(498.3), y2:Y(498.3), stroke:C.blue, 'stroke-width':2}, svg);
+    el('line', {x1:m.l, x2:W - m.r, y1:Y(715), y2:Y(715), stroke:C.orange, 'stroke-width':1.5, 'stroke-dasharray':'5 4'}, svg);
+    var bid = new Date('2026-05-29T00:00:00').getTime();
+    el('line', {x1:X(bid), x2:X(bid), y1:m.t + 30, y2:H - m.b, stroke:C.muted, 'stroke-dasharray':'2 3'}, svg);
+    txt(svg, X(bid) - 6, m.t + 22, 'Bid news, 29 May 2026', {'text-anchor':'end', 'font-size':11.5});
+    var d = 'M' + pts.map(function (p) { return X(p[0]).toFixed(1) + ',' + Y(p[1]).toFixed(1); }).join('L');
+    el('path', {d:d, fill:'none', stroke:C.grey, 'stroke-width':1.6, 'stroke-linejoin':'round'}, svg);
+    [[2023,461],[2024,510],[2025,499]].forEach(function (a) {
+        var s = new Date(a[0] + '-01-01T00:00:00').getTime(), e = new Date(a[0] + '-12-31T00:00:00').getTime();
+        el('line', {x1:X(s), x2:X(e), y1:Y(a[1]), y2:Y(a[1]), stroke:C.ink, 'stroke-width':2.2, 'stroke-dasharray':'7 4'}, svg);
+        if (W < 600) return;
+        txt(svg, (X(s) + X(e)) / 2, a[0] === 2023 ? Y(a[1]) + 92 : Y(a[1]) - 80, a[0] + ' avg ' + a[1] + 'p', {'text-anchor':'middle', fill:C.ink, 'font-size':12, 'font-weight':600});
+        el('line', {x1:(X(s) + X(e)) / 2, x2:(X(s) + X(e)) / 2, y1:Y(a[1]), y2:a[0] === 2023 ? Y(a[1]) + 80 : Y(a[1]) - 76, stroke:C.ink, 'stroke-width':0.6}, svg);
+    });
+    var rx = W - m.r + 8, small = W < 600;
+    txt(svg, rx, Y(715) - 2, small ? 'Offer 715p' : 'Apollo 715p', {fill:C.text, 'font-weight':600});
+    txt(svg, rx, Y(700) + 14, 'Price 700p', {fill:C.text});
+    txt(svg, rx, Y(568.6) + 4, 'High 569p', {});
+    txt(svg, rx, Y(498.3) + 4, small ? 'Value 498p' : 'My value 498p', {fill:C.blue, 'font-weight':700});
+    txt(svg, rx, Y(460) + 8, 'Low 460p', {});
+    var last = pts[pts.length - 1];
+    el('circle', {cx:X(last[0]), cy:Y(last[1]), r:4, fill:C.grey, stroke:'#fff', 'stroke-width':2}, svg);
+    var cross = el('line', {y1:m.t, y2:H - m.b, stroke:C.ink, 'stroke-width':1, opacity:0}, svg);
+    var dot = el('circle', {r:5, fill:C.grey, stroke:'#fff', 'stroke-width':2, opacity:0}, svg);
+    var hit = el('rect', {x:m.l, y:m.t, width:W - m.l - m.r, height:H - m.t - m.b, fill:'transparent'}, svg);
+    function move(evt) {
+        var r = svg.getBoundingClientRect(), px = (evt.clientX - r.left) * (W / r.width);
+        var t = x0 + (px - m.l) / (W - m.l - m.r) * (x1 - x0), lo = 0, hi = pts.length - 1;
+        while (hi - lo > 1) { var mid = (lo + hi) >> 1; if (pts[mid][0] < t) lo = mid; else hi = mid; }
+        var p = (t - pts[lo][0] < pts[hi][0] - t) ? pts[lo] : pts[hi];
+        cross.setAttribute('x1', X(p[0])); cross.setAttribute('x2', X(p[0])); cross.setAttribute('opacity', .35);
+        dot.setAttribute('cx', X(p[0])); dot.setAttribute('cy', Y(p[1])); dot.setAttribute('opacity', 1);
+        var diff = (p[1] / 498.3 - 1) * 100, ds = new Date(p[0]).toLocaleDateString('en-GB', {day:'numeric', month:'short', year:'numeric'});
+        showTip(evt, '<b>' + ds + '</b><br>Close ' + p[1].toFixed(1) + 'p<br>' + Math.abs(diff).toFixed(0) + '% ' + (diff >= 0 ? 'above' : 'below') + ' my value');
+    }
+    hit.addEventListener('mousemove', move);
+    hit.addEventListener('touchmove', function (e) { move(e.touches[0]); }, {passive:true});
+    hit.addEventListener('mouseleave', function () { hideTip(); cross.setAttribute('opacity', 0); dot.setAttribute('opacity', 0); });
+}
+
+/* ---------- Value ladder ---------- */
+function drawLadder() {
+    var rows = [
+        ['Option C, worst ending', 145.0, 'model', 'My most cautious long-run case'],
+        ['Pre-bid low, 19 May 2026', 339.7, 'market', 'Lowest close of 2026'],
+        ['Last price before bid news, 28 May', 394.2, 'market', 'Undisturbed price'],
+        ['My low (WACC 9.22%)', 460.0, 'model', 'Higher discount rate'],
+        ['My value', 498.3, 'model', 'Headline case, WACC 8.94%'],
+        ['Option A, best ending', 560.2, 'model', 'My most generous long-run case'],
+        ['My high (WACC 8.48%)', 568.6, 'model', 'Lower discount rate'],
+        ['Share price, 14 Dec 2026', 700.0, 'market', 'Close'],
+        ['Apollo cash offer', 715.0, 'offer', 'Approved 11 Nov 2026']
+    ];
+    var box = document.getElementById('c-ladder'); box.innerHTML = '';
+    var W = box.clientWidth, small = W < 600, rowH = 34, m = {l: small ? 150 : 250, r:56, t:6, b:6}, H = m.t + m.b + rows.length * rowH;
+    var svg = el('svg', {viewBox:'0 0 ' + W + ' ' + H, height:H}, box);
+    var X = function (v) { return m.l + v / 760 * (W - m.l - m.r); };
+    var col = {model:C.blue, market:C.grey, offer:C.orange};
+    el('line', {x1:X(498.3), x2:X(498.3), y1:m.t, y2:H - m.b, stroke:C.blue, 'stroke-dasharray':'3 3', opacity:.5}, svg);
+    rows.forEach(function (r, i) {
+        var y = m.t + i * rowH + 8, h = rowH - 16, bold = r[0] === 'My value' || r[2] === 'offer';
+        txt(svg, m.l - 10, y + h / 2 + 4, small ? r[0].replace(', 19 May 2026','').replace(' before bid news, 28 May',' pre-bid').replace(', 14 Dec 2026','') : r[0],
+            {'text-anchor':'end', fill:C.text, 'font-size': small ? 11 : 12.5, 'font-weight': bold ? 700 : 400});
+        var bar = el('rect', {x:X(0), y:y, width:X(r[1]) - X(0), height:h, rx:4, fill:col[r[2]]}, svg);
+        txt(svg, X(r[1]) + 6, y + h / 2 + 4, Math.round(r[1]) + 'p', {fill:C.text, 'font-weight':600});
+        var hit = el('rect', {x:0, y:m.t + i * rowH, width:W, height:rowH, fill:'transparent'}, svg);
+        hit.addEventListener('mousemove', function (e) {
+            bar.setAttribute('opacity', .8);
+            var vs = (r[1] / 498.3 - 1) * 100;
+            showTip(e, '<b>' + r[0] + '</b><br>' + r[1].toFixed(1) + 'p<br>' + r[3] + (r[0] === 'My value' ? '' : '<br>' + (vs >= 0 ? '+' : '') + vs.toFixed(0) + '% vs my value'));
+        });
+        hit.addEventListener('mouseleave', function () { bar.setAttribute('opacity', 1); hideTip(); });
+    });
+}
+
+/* ---------- Year bars (actual vs forecast) ---------- */
+function drawBars(id, vals, unit, decimals, labelIdx) {
+    var box = document.getElementById(id); box.innerHTML = '';
+    var W = box.clientWidth, H = 250, m = {l:48, r:8, t:18, b:34};
+    var svg = el('svg', {viewBox:'0 0 ' + W + ' ' + H, height:H}, box);
+    var lo = Math.min(0, Math.min.apply(null, vals)), hi = Math.max(0, Math.max.apply(null, vals));
+    var ticks = niceTicks(lo, hi, 4); lo = Math.min(lo, ticks[0]); hi = Math.max(hi, ticks[ticks.length - 1]);
+    var Y = function (v) { return m.t + (hi - v) / (hi - lo) * (H - m.t - m.b); };
+    ticks.forEach(function (v) {
+        el('line', {x1:m.l, x2:W - m.r, y1:Y(v), y2:Y(v), stroke: v === 0 ? C.axis : C.grid}, svg);
+        txt(svg, m.l - 6, Y(v) + 4, decimals ? v.toFixed(0) : (Math.abs(v) >= 1000 ? (v / 1000).toLocaleString('en-GB') + 'k' : v), {'text-anchor':'end', 'font-size':11});
+    });
+    var n = vals.length, slot = (W - m.l - m.r) / n, bw = Math.max(6, slot - 6);
+    vals.forEach(function (v, i) {
+        var x = m.l + i * slot + (slot - bw) / 2, y = Math.min(Y(v), Y(0)), h = Math.max(1, Math.abs(Y(v) - Y(0)));
+        var bar = el('rect', {x:x, y:y, width:bw, height:h, rx:3, fill: FC[i] ? C.blueLight : C.blue}, svg);
+        if (i % (W < 420 ? 2 : 1) === 0 || i === n - 1) txt(svg, x + bw / 2, H - 14, YEARS[i].replace('Terminal','T').replace('FY','').replace('E','e'), {'text-anchor':'middle', 'font-size':10.5});
+        if (labelIdx.indexOf(i) >= 0) {
+            var s = decimals ? '£' + v.toFixed(decimals) : fmt(v);
+            txt(svg, x + bw / 2, v >= 0 ? y - 5 : y + h + 13, s, {'text-anchor':'middle', fill:C.text, 'font-size':11, 'font-weight':600, stroke:'#fff', 'stroke-width':4, 'paint-order':'stroke'});
+        }
+        var hit = el('rect', {x:m.l + i * slot, y:m.t, width:slot, height:H - m.t - m.b, fill:'transparent'}, svg);
+        hit.addEventListener('mousemove', function (e) {
+            bar.setAttribute('opacity', .75);
+            showTip(e, '<b>' + YEARS[i] + (FC[i] ? ' (my forecast)' : ' (actual)') + '</b><br>' + (decimals ? '£' + v.toFixed(decimals) : '£' + fmt(v) + 'm'));
+        });
+        hit.addEventListener('mouseleave', function () { bar.setAttribute('opacity', 1); hideTip(); });
+    });
+    txt(svg, m.l, H - 1, 'FY = year to 30 Sep · e = forecast · T = terminal year', {'font-size':10});
+}
+
+/* ---------- Bridge (waterfall) ---------- */
+function drawBridge() {
+    var steps = [['Enterprise value', 3394.9, 'total'], ['Borrowings', -1972, 'step'], ['Leases', -869, 'step'],
+                 ['Cash', 2173, 'step'], ['Deposits', 936, 'step'], ['Tax losses', 114.5, 'step'], ['Equity value', 3777.3, 'total']];
+    var box = document.getElementById('c-bridge'); box.innerHTML = '';
+    var W = box.clientWidth, H = 290, m = {l:48, r:8, t:22, b:30};
+    var svg = el('svg', {viewBox:'0 0 ' + W + ' ' + H, height:H}, box);
+    var hi = 4200, Y = function (v) { return m.t + (hi - v) / hi * (H - m.t - m.b); };
+    [0,1000,2000,3000,4000].forEach(function (v) {
+        el('line', {x1:m.l, x2:W - m.r, y1:Y(v), y2:Y(v), stroke: v === 0 ? C.axis : C.grid}, svg);
+        txt(svg, m.l - 6, Y(v) + 4, v.toLocaleString('en-GB'), {'text-anchor':'end', 'font-size':11});
+    });
+    var slot = (W - m.l - m.r) / steps.length, bw = Math.min(70, slot - 12), run = 0;
+    steps.forEach(function (s, i) {
+        var a, b, color;
+        if (s[2] === 'total') { a = 0; b = s[1]; run = s[1]; color = C.slate; }
+        else { a = run; b = run + s[1]; run = b; color = s[1] < 0 ? C.orange : C.blue; }
+        var x = m.l + i * slot + (slot - bw) / 2, top = Y(Math.max(a, b)), h = Math.max(2, Math.abs(Y(a) - Y(b)));
+        var bar = el('rect', {x:x, y:top, width:bw, height:h, rx:3, fill:color}, svg);
+        txt(svg, x + bw / 2, top - 6, (s[2] === 'step' && s[1] > 0 ? '+' : '') + fmt(s[1]), {'text-anchor':'middle', fill:C.text, 'font-size':11.5, 'font-weight':600});
+        txt(svg, x + bw / 2, H - 10, W < 520 ? s[0].replace('Enterprise value','EV').replace('Equity value','Equity').replace('Tax losses','Tax') : s[0], {'text-anchor':'middle', 'font-size':11});
+        if (i < steps.length - 1) el('line', {x1:x + bw, x2:x + slot, y1:Y(run), y2:Y(run), stroke:C.axis, 'stroke-dasharray':'2 2'}, svg);
+        var hit = el('rect', {x:m.l + i * slot, y:m.t, width:slot, height:H - m.t - m.b, fill:'transparent'}, svg);
+        hit.addEventListener('mousemove', function (e) { bar.setAttribute('opacity', .8); showTip(e, '<b>' + s[0] + '</b><br>£' + fmt(s[1]) + 'm'); });
+        hit.addEventListener('mouseleave', function () { bar.setAttribute('opacity', 1); hideTip(); });
+    });
+}
+
+/* ---------- Sensitivity table ---------- */
+function drawSens() {
+    var g = [1.0, 1.5, 2.0, 2.5, 3.0], w = [6.94, 7.94, 8.94, 9.94, 10.94];
+    var v = [[840.2,869.6,905.1,948.5,1003.0],[640.0,651.9,665.9,682.5,702.5],[492.7,495.3,498.3,501.8,505.8],
+             [380.5,378.0,375.1,371.9,368.1],[292.8,287.4,281.3,274.6,267.0]];
+    var h = '<thead><tr><th class="left">WACC \\ growth</th>' + g.map(function (x) { return '<th>' + x.toFixed(1) + '%</th>'; }).join('') + '</tr></thead><tbody>';
+    v.forEach(function (row, i) {
+        h += '<tr><th class="left">' + w[i].toFixed(2) + '%</th>' + row.map(function (x, j) {
+            var above = x >= 715, cls = (i === 2 && j === 2) ? ' class="base"' : '';
+            var bg = above ? 'background:#e8f1fc;color:#1e40af' : (x < 394.2 ? 'background:#fff4ec;color:#9a3412' : '');
+            return '<td' + cls + ' style="' + bg + '">' + Math.round(x) + 'p</td>';
+        }).join('') + '</tr>';
+    });
+    document.getElementById('t-sens').innerHTML = h + '</tbody>';
+}
+
+function drawAll() {
+    drawPrice(); drawLadder(); drawBridge();
+    drawBars('c-rev', REV, '£m', 0, [8, 13]);
+    drawBars('c-pbt', PBT, '£m', 0, [7, 8, 10, 13]);
+    drawBars('c-fuel', FUEL, '£', 2, [8, 10]);
+    drawBars('c-cash', CASH, '£m', 0, [8, 11]);
+}
+drawSens(); drawAll();
+var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(drawAll, 150); });
 </script>
 </body>
 </html>
