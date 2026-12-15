@@ -35,7 +35,7 @@ window.RESEARCH_COMPANIES = [
                 priceLabel: 'Share price, 14 Dec 2026',
                 reference: '715p',
                 referenceLabel: 'Apollo cash offer',
-                upside: '-30.3%',
+                upside: '-28.8%',
                 method: 'Three-statement model · DCF (WACC 8.94%, growth 2%)',
                 summary: 'My three-statement model values easyJet at 498p a share (range 460p to 569p). Apollo\'s '
                        + '715p cash offer is 43% above that, and the shares at 700p already hold 98% of it. '
